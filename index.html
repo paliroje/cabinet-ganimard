@@ -6,6 +6,10 @@
   <title>Cabinet Ganimard - Intranet</title>
   <style>
     /* Esthétique rétro début des années 2000 */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
     body {
       background-color: #DCDCDC;
       color: #000000;
@@ -14,6 +18,7 @@
       margin: 0;
       padding: 20px;
       transition: background-color 0.25s ease;
+      overflow-x: hidden;
     }
 
     /* Thèmes dynamiques selon le QCU sur Léo */
@@ -41,6 +46,7 @@
 
     /* Conteneur principal centré */
     .main-wrapper {
+      width: 100%;
       max-width: 780px;
       margin: 0 auto;
       background-color: #FFFFFF;
@@ -56,6 +62,25 @@
       display: flex;
       align-items: center;
       gap: 15px;
+    }
+
+    .logo-img-main {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border: 1px solid #808080;
+      background-color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .logo-img-mini {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      border: 1px solid #808080;
+      background-color: #FFFFFF;
+      vertical-align: middle;
+      margin-right: 6px;
     }
 
     /* Emplacement réservé pour votre logo */
@@ -111,6 +136,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       font-size: 11px;
     }
 
@@ -165,8 +192,9 @@
       font-family: Verdana, Arial, sans-serif;
       font-size: 12px;
       border: 1px solid #7F9DB9;
-      padding: 3px 5px;
+      padding: 5px 6px;
       background-color: #FFFFFF;
+      max-width: 100%;
     }
 
     button {
@@ -177,9 +205,10 @@
       border-left: 1px solid #FFFFFF;
       border-right: 1px solid #666666;
       border-bottom: 1px solid #666666;
-      padding: 4px 10px;
+      padding: 6px 12px;
       cursor: pointer;
       color: #000000;
+      touch-action: manipulation;
     }
 
     button:active {
@@ -194,24 +223,27 @@
       border-bottom: 1px solid #808080;
       margin-bottom: 15px;
       padding-bottom: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
     }
 
     .tab-btn {
       background-color: #E4E4E4;
       border: 1px solid #808080;
       border-bottom: none;
-      padding: 5px 12px;
-      margin-right: 3px;
+      padding: 7px 12px;
+      margin-right: 0;
       font-size: 11px;
       cursor: pointer;
     }
 
     .tab-btn.active {
       background-color: #FFFFFF;
-      font-weight: bold;
-      position: relative;
-      top: 1px;
-      border-bottom: 1px solid #FFFFFF;
+    .table-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     /* Tableaux classiques */
@@ -274,7 +306,7 @@
     /* Emplacement vidéo Langue des Signes */
     .sign-video-slot {
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
       margin: 0 auto;
       background-color: #111111;
       border: 2px inset #808080;
@@ -292,6 +324,103 @@
       object-fit: contain;
       background-color: #000000;
       display: block;
+    }
+
+    /* ==================== ADAPTATION MOBILE & TABLETTE (SMARTPHONES) ==================== */
+    @media screen and (max-width: 640px) {
+      body {
+        padding: 8px;
+        font-size: 13px;
+      }
+
+      .site-header {
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .site-title {
+        font-size: 20px;
+      }
+
+      .site-subtitle {
+        font-size: 11px;
+      }
+
+      .logo-img-main {
+        width: 48px;
+        height: 48px;
+      }
+
+      .content-area {
+        padding: 14px 10px;
+      }
+
+      .retro-box {
+        padding: 10px;
+      }
+
+      .retro-box-title {
+        margin: -10px -10px 10px -10px;
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+
+      /* Empilement propre des champs de formulaire sur téléphone */
+      table.form-stack-mobile,
+      table.form-stack-mobile tbody,
+      table.form-stack-mobile tr,
+      table.form-stack-mobile td {
+        display: block;
+        width: 100% !important;
+      }
+
+      table.form-stack-mobile td {
+        padding: 4px 0 !important;
+        border: none !important;
+      }
+
+      table.form-stack-mobile tr {
+        border-bottom: 1px solid #D8D8D8;
+        padding: 6px 0;
+      }
+
+      table.form-stack-mobile th {
+        display: block;
+        width: 100% !important;
+      }
+
+      input[type="text"],
+      input[type="password"],
+      select {
+        font-size: 16px !important; /* Évite le zoom automatique sur iPhone */
+        width: 100% !important;
+        padding: 8px;
+      }
+
+      button {
+        padding: 9px 14px;
+        font-size: 12px;
+      }
+
+      .modern-missions-shell {
+        padding: 12px;
+      }
+
+      .modern-card-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .modern-lock-form {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .modern-lock-input {
+        width: 100% !important;
+        min-width: 0 !important;
+        font-size: 16px !important;
+      }
     }
 
     .sign-video-placeholder {
@@ -542,9 +671,7 @@
 
     <!-- ==================== EN-TÊTE PRINCIPAL (Pages publiques) ==================== -->
     <div id="public-header" class="site-header">
-      <div class="logo-slot-main" title="Emplacement pour le logo du Cabinet Ganimard">
-        <img src="logo.jpg" alt="Logo Cabinet Ganimard" style="width: 64px; height: 64px; object-fit: contain; border: 1px solid #808080; background: #FFFFFF;">
-      </div>
+      <img src="logo.jpg" alt="Logo Cabinet Ganimard" class="logo-img-main" onerror="this.style.display='none'">
       <div>
         <h1 class="site-title">Cabinet Ganimard</h1>
         <p class="site-subtitle">Portail interne pour les agents du cabinet</p>
@@ -554,7 +681,7 @@
     <!-- ==================== BARRE SUPÉRIEURE (Espaces connectés) ==================== -->
     <div id="auth-topbar" class="user-topbar hidden">
       <div>
-        <span class="logo-slot-mini">LOGO</span>
+        <img src="logo.jpg" alt="Logo" class="logo-img-mini" onerror="this.style.display='none'">
         <strong>Cabinet Ganimard</strong> — Connecté en tant que : <strong id="current-user-label"></strong>
       </div>
       <div>
@@ -585,19 +712,25 @@
         </p>
 
         <div class="sign-video-slot">
-          <!-- Remplacez src="" par le chemin ou l'URL de votre vidéo (ex: src="video_lsf.mp4") -->
-          <video id="allaire-lsf-video" src="video_cabinet.mp4" controls preload="metadata" onloadeddata="document.getElementById('lsf-video-placeholder').classList.add('hidden')"></video>          <div id="lsf-video-placeholder" class="sign-video-placeholder">
-            <div style="border: 1px dashed #888888; padding: 10px 14px; background-color: rgba(30,30,30,0.85);">
-              <strong>[ EMPLACEMENT VIDÉO LANGUE DES SIGNES ]</strong><br>
-              Zone réservée pour la vidéo d'indice (format 16:9).<br>
-              <span style="font-size: 10px; color: #AAAAAA;">Renseignez l'attribut <code>src</code> de la balise <code>&lt;video id="allaire-lsf-video"&gt;</code> ou chargez un fichier ci-dessous.</span>
+          <video id="allaire-lsf-video" controls playsinline webkit-playsinline preload="auto"
+                 onloadeddata="document.getElementById('lsf-video-placeholder').classList.add('hidden')"
+                 onerror="handleLsfVideoError()">
+            <source src="video_cabinet.mp4" type="video/mp4">
+            Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+          </video>
+          <div id="lsf-video-placeholder" class="sign-video-placeholder">
+            <div id="lsf-video-msg" style="border: 1px dashed #888888; padding: 10px 14px; background-color: rgba(30,30,30,0.85);">
+              <strong>[ CHARGEMENT DE LA VIDÉO LANGUE DES SIGNES ]</strong><br>
+              Fichier attendu : <code>video_cabinet.mp4</code>.<br>
+              <span style="font-size: 10px; color: #AAAAAA;">Si la vidéo ne démarre pas automatiquement, utilisez le lecteur ou chargez un fichier ci-dessous.</span>
             </div>
           </div>
         </div>
 
-        <div style="margin-top: 8px; text-align: center; font-size: 10px; color: #555555;">
+        <div style="margin-top: 8px; text-align: center; font-size: 11px; color: #555555;">
+          <a href="video_cabinet.mp4" target="_blank" style="margin-right: 12px;">[Ouvrir la vidéo directement]</a>
           <label for="lsf-video-file" style="cursor: pointer; text-decoration: underline; color: #0000EE;">
-            [Tester avec un fichier vidéo local (.mp4, .webm)]
+            [Charger un fichier vidéo local]
           </label>
           <input type="file" id="lsf-video-file" accept="video/*" class="hidden" onchange="loadLocalLsfVideo(event)">
         </div>
@@ -633,7 +766,7 @@
       <div class="retro-box" style="max-width: 380px; margin: 15px auto 30px auto;">
         <div class="retro-box-title">Identification Agent</div>
         <form onsubmit="handleLogin(event)">
-          <table style="width: 100%; border-collapse: collapse;">
+          <table class="form-stack-mobile" style="width: 100%; border-collapse: collapse;">
             <tr>
               <td style="padding: 6px 0; width: 120px;"><label for="username">Identifiant :</label></td>
               <td style="padding: 6px 0;"><input type="text" id="username" autocomplete="off" style="width: 95%;" required></td>
@@ -683,7 +816,7 @@
           </div>
         </div>
 
-        <div style="max-height: 360px; overflow-y: auto; border: 1px solid #808080;">
+        <div style="max-height: 360px; overflow: auto; -webkit-overflow-scrolling: touch; border: 1px solid #808080;">
           <table class="retro-table">
             <thead>
               <tr>
@@ -703,50 +836,52 @@
       <div id="admin-tab-agents" class="hidden">
         <div class="retro-box">
           <div class="retro-box-title">Répertoire des Agents Habilités</div>
-          <table class="retro-table">
-            <thead>
-              <tr>
-                <th>Matricule</th>
-                <th>Identifiant</th>
-                <th>Nom & Prénom</th>
-                <th>Pseudo d'Agent</th>
-                <th>Statut Dossier</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>AGT-001</strong></td>
-                <td>lupin</td>
-                <td>Lupin Arsène Raoul</td>
-                <td><strong>Le Gentleman Cambrioleur</strong></td>
-                <td><span class="badge-ok">DOSSIER ARCHIVÉ</span></td>
-                <td>
-                  <button onclick="openAgentDetails('AGT-001')">Consulter la fiche</button>
-                </td>
-              </tr>
-              <tr>
-                <td><strong>AGT-019</strong></td>
-                <td>jeanleo</td>
-                <td>Jean Léo</td>
-                <td><strong>pologrochon</strong></td>
-                <td><span class="badge-ok">DOSSIER VALIDÉ</span></td>
-                <td>
-                  <button onclick="openAgentDetails('AGT-019')">Consulter la fiche</button>
-                </td>
-              </tr>
-              <tr>
-                <td><strong>AGT-042</strong></td>
-                <td>allaire</td>
-                <td id="admin-agent-row-fullname">Allaire (En attente)</td>
-                <td id="admin-agent-row-alias"><em>Non renseigné</em></td>
-                <td id="admin-agent-row-status"><span class="badge-warn">EN ATTENTE</span></td>
-                <td>
-                  <button onclick="openAgentDetails('AGT-042')">Consulter la fiche</button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-scroll-wrap">
+            <table class="retro-table">
+              <thead>
+                <tr>
+                  <th>Matricule</th>
+                  <th>Identifiant</th>
+                  <th>Nom & Prénom</th>
+                  <th>Pseudo d'Agent</th>
+                  <th>Statut Dossier</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>AGT-001</strong></td>
+                  <td>lupin</td>
+                  <td>Lupin Arsène Raoul</td>
+                  <td><strong>Le Gentleman Cambrioleur</strong></td>
+                  <td><span class="badge-ok">DOSSIER ARCHIVÉ</span></td>
+                  <td>
+                    <button onclick="openAgentDetails('AGT-001')">Consulter la fiche</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>AGT-019</strong></td>
+                  <td>jeanleo</td>
+                  <td>Jean Léo</td>
+                  <td><strong>pologrochon</strong></td>
+                  <td><span class="badge-ok">DOSSIER VALIDÉ</span></td>
+                  <td>
+                    <button onclick="openAgentDetails('AGT-019')">Consulter la fiche</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>AGT-042</strong></td>
+                  <td>allaire</td>
+                  <td id="admin-agent-row-fullname">Allaire (En attente)</td>
+                  <td id="admin-agent-row-alias"><em>Non renseigné</em></td>
+                  <td id="admin-agent-row-status"><span class="badge-warn">EN ATTENTE</span></td>
+                  <td>
+                    <button onclick="openAgentDetails('AGT-042')">Consulter la fiche</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <!-- Fiche détaillée de l'agent sélectionné -->
@@ -792,7 +927,7 @@
           <div id="leo-live-feedback" class="hidden"></div>
 
           <form id="allaire-onboarding-form" onsubmit="submitAllaireOnboarding(event)">
-            <table class="retro-table" style="margin-bottom: 12px;">
+            <table class="retro-table form-stack-mobile" style="margin-bottom: 12px;">
               <tr>
                 <th colspan="2" style="background-color: #D8E0E8;">1. Identité & Nom de Code</th>
               </tr>
@@ -1003,18 +1138,20 @@
               Sélectionnez un dossier d'archive ci-dessous pour consulter le rapport de synthèse de l'enquête :
             </p>
 
-            <table class="retro-table">
-              <thead>
-                <tr>
-                  <th style="width: 95px;">Code Dossier</th>
-                  <th>Intitulé de la Mission</th>
-                  <th style="width: 85px;">Année</th>
-                  <th style="width: 110px;">Statut</th>
-                  <th style="width: 85px;">Action</th>
-                </tr>
-              </thead>
-              <tbody id="missions-tbody"></tbody>
-            </table>
+            <div class="table-scroll-wrap">
+              <table class="retro-table">
+                <thead>
+                  <tr>
+                    <th style="width: 95px;">Code Dossier</th>
+                    <th>Intitulé de la Mission</th>
+                    <th style="width: 85px;">Année</th>
+                    <th style="width: 110px;">Statut</th>
+                    <th style="width: 85px;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="missions-tbody"></tbody>
+              </table>
+            </div>
           </div>
 
           <!-- Lecteur de dossier de mission -->
@@ -2213,7 +2350,17 @@
       const placeholderEl = document.getElementById('lsf-video-placeholder');
       if (videoEl) {
         videoEl.src = URL.createObjectURL(file);
+        videoEl.load();
         if (placeholderEl) placeholderEl.classList.add('hidden');
+      }
+    }
+
+    function handleLsfVideoError() {
+      const msgEl = document.getElementById('lsf-video-msg');
+      const placeholderEl = document.getElementById('lsf-video-placeholder');
+      if (placeholderEl) placeholderEl.classList.remove('hidden');
+      if (msgEl) {
+        msgEl.innerHTML = '<strong>[ VIDÉO NON LISIBLE DANS CE FORMAT ]</strong><br>Vérifiez que <code>video_cabinet.mp4</code> est encodée en MP4 (H.264/AAC) ou utilisez le lien <em>[Ouvrir la vidéo directement]</em> ci-dessous.';
       }
     }
 
@@ -2444,6 +2591,7 @@
     window.handleLogin = handleLogin;
     window.handleLogout = handleLogout;
     window.loadLocalLsfVideo = loadLocalLsfVideo;
+    window.handleLsfVideoError = handleLsfVideoError;
     window.switchAdminTab = switchAdminTab;
     window.renderLogsTable = renderLogsTable;
     window.openAgentDetails = openAgentDetails;
