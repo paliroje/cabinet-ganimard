@@ -543,7 +543,7 @@
     <!-- ==================== EN-TÊTE PRINCIPAL (Pages publiques) ==================== -->
     <div id="public-header" class="site-header">
       <div class="logo-slot-main" title="Emplacement pour le logo du Cabinet Ganimard">
-        [LOGO]<br>64x64
+        <img src="logo.jpg" alt="Logo Cabinet Ganimard" style="width: 64px; height: 64px; object-fit: contain; border: 1px solid #808080; background: #FFFFFF;">
       </div>
       <div>
         <h1 class="site-title">Cabinet Ganimard</h1>
@@ -586,8 +586,7 @@
 
         <div class="sign-video-slot">
           <!-- Remplacez src="" par le chemin ou l'URL de votre vidéo (ex: src="video_lsf.mp4") -->
-          <video id="allaire-lsf-video" controls preload="metadata" onloadeddata="document.getElementById('lsf-video-placeholder').classList.add('hidden')"></video>
-          <div id="lsf-video-placeholder" class="sign-video-placeholder">
+          <video id="allaire-lsf-video" src="video_cabinet.mp4" controls preload="metadata" onloadeddata="document.getElementById('lsf-video-placeholder').classList.add('hidden')"></video>          <div id="lsf-video-placeholder" class="sign-video-placeholder">
             <div style="border: 1px dashed #888888; padding: 10px 14px; background-color: rgba(30,30,30,0.85);">
               <strong>[ EMPLACEMENT VIDÉO LANGUE DES SIGNES ]</strong><br>
               Zone réservée pour la vidéo d'indice (format 16:9).<br>
