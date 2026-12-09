@@ -1,0 +1,2628 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cabinet Ganimard - Intranet</title>
+  <style>
+    /* Esthétique rétro début des années 2000 */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    body {
+      background-color: #DCDCDC;
+      color: #000000;
+      font-family: Verdana, Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      margin: 0;
+      padding: 20px;
+      transition: background-color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* Thèmes dynamiques selon le QCU sur Léo */
+    body.theme-leo-oui {
+      background-color: #C8E6C9;
+    }
+
+    body.theme-leo-non {
+      background-color: #FFCDD2;
+    }
+
+    a {
+      color: #0000EE;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    a:visited {
+      color: #551A8B;
+    }
+
+    a:hover {
+      color: #CC0000;
+    }
+
+    /* Conteneur principal centré */
+    .main-wrapper {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      border: 1px solid #808080;
+      box-shadow: 2px 2px 0px #A0A0A0;
+    }
+
+    /* En-tête du portail */
+    .site-header {
+      background-color: #EFEFEF;
+      border-bottom: 1px solid #808080;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-img-main {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border: 1px solid #808080;
+      background-color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .logo-img-mini {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      border: 1px solid #808080;
+      background-color: #FFFFFF;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    /* Emplacement réservé pour votre logo */
+    .logo-slot-main {
+      width: 64px;
+      height: 64px;
+      border: 1px dashed #808080;
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 10px;
+      color: #666666;
+      flex-shrink: 0;
+    }
+
+    .logo-slot-mini {
+      width: 24px;
+      height: 24px;
+      border: 1px dashed #808080;
+      background-color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      color: #666666;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .site-title {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 26px;
+      font-weight: bold;
+      margin: 0;
+      color: #111111;
+      letter-spacing: 0.5px;
+    }
+
+    .site-subtitle {
+      font-size: 12px;
+      font-weight: bold;
+      color: #333333;
+      margin: 3px 0 0 0;
+    }
+
+    /* Barre supérieure des espaces connectés */
+    .user-topbar {
+      background-color: #D8E0E8;
+      border-bottom: 1px solid #808080;
+      padding: 8px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    /* Bandeaux de score Léo */
+    .leo-banner-oui {
+      background-color: #E8F5E9;
+      border: 1px solid #388E3C;
+      color: #1B5E20;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    .leo-banner-non {
+      background-color: #FFEBEE;
+      border: 1px solid #C62828;
+      color: #B71C1C;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    /* Corps de page */
+    .content-area {
+      padding: 25px 20px;
+      min-height: 360px;
+    }
+
+    /* Encadrés classiques */
+    .retro-box {
+      background-color: #F7F7F7;
+      border: 1px solid #999999;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .retro-box-title {
+      font-weight: bold;
+      background-color: #E0E0E0;
+      border-bottom: 1px solid #999999;
+      padding: 5px 10px;
+      margin: -15px -15px 12px -15px;
+      font-size: 12px;
+    }
+
+    /* Formulaires et boutons */
+    input[type="text"],
+    input[type="password"],
+    select {
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 12px;
+      border: 1px solid #7F9DB9;
+      padding: 5px 6px;
+      background-color: #FFFFFF;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 11px;
+      background-color: #E1E1E1;
+      border-top: 1px solid #FFFFFF;
+      border-left: 1px solid #FFFFFF;
+      border-right: 1px solid #666666;
+      border-bottom: 1px solid #666666;
+      padding: 6px 12px;
+      cursor: pointer;
+      color: #000000;
+      touch-action: manipulation;
+    }
+
+    button:active {
+      border-top: 1px solid #666666;
+      border-left: 1px solid #666666;
+      border-right: 1px solid #FFFFFF;
+      border-bottom: 1px solid #FFFFFF;
+    }
+
+    /* Onglets façon année 2000 */
+    .tabs-bar {
+      border-bottom: 1px solid #808080;
+      margin-bottom: 15px;
+      padding-bottom: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      background-color: #E4E4E4;
+      border: 1px solid #808080;
+      border-bottom: none;
+      padding: 7px 12px;
+      margin-right: 0;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #FFFFFF;
+      font-weight: bold;
+      position: relative;
+      top: 1px;
+    }
+
+    .table-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Tableaux classiques */
+    table.retro-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      background-color: #FFFFFF;
+    }
+
+    table.retro-table th {
+      background-color: #D8D8D8;
+      border: 1px solid #808080;
+      padding: 5px 6px;
+      text-align: left;
+      font-weight: bold;
+    }
+
+    table.retro-table td {
+      border: 1px solid #B0B0B0;
+      padding: 5px 6px;
+      vertical-align: top;
+    }
+
+    table.retro-table tr:nth-child(even) {
+      background-color: #F4F4F4;
+    }
+
+    .error-msg {
+      color: #CC0000;
+      font-weight: bold;
+      margin-top: 8px;
+      font-size: 11px;
+    }
+
+    .badge-ok {
+      color: #006600;
+      font-weight: bold;
+    }
+
+    .badge-warn {
+      color: #993300;
+      font-weight: bold;
+    }
+
+    .badge-err {
+      color: #CC0000;
+      font-weight: bold;
+    }
+
+    .footer-bar {
+      background-color: #EFEFEF;
+      border-top: 1px solid #808080;
+      padding: 8px 15px;
+      font-size: 10px;
+      color: #555555;
+      text-align: center;
+    }
+
+    /* Emplacement vidéo Langue des Signes */
+    .sign-video-slot {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: #111111;
+      border: 2px inset #808080;
+      position: relative;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .sign-video-slot video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: #000000;
+      display: block;
+    }
+
+    /* ==================== ADAPTATION MOBILE & TABLETTE (SMARTPHONES) ==================== */
+    @media screen and (max-width: 640px) {
+      body {
+        padding: 8px;
+        font-size: 13px;
+      }
+
+      .site-header {
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .site-title {
+        font-size: 20px;
+      }
+
+      .site-subtitle {
+        font-size: 11px;
+      }
+
+      .logo-img-main {
+        width: 48px;
+        height: 48px;
+      }
+
+      .content-area {
+        padding: 14px 10px;
+      }
+
+      .retro-box {
+        padding: 10px;
+      }
+
+      .retro-box-title {
+        margin: -10px -10px 10px -10px;
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+
+      /* Empilement propre des champs de formulaire sur téléphone */
+      table.form-stack-mobile,
+      table.form-stack-mobile tbody,
+      table.form-stack-mobile tr,
+      table.form-stack-mobile td {
+        display: block;
+        width: 100% !important;
+      }
+
+      table.form-stack-mobile td {
+        padding: 4px 0 !important;
+        border: none !important;
+      }
+
+      table.form-stack-mobile tr {
+        border-bottom: 1px solid #D8D8D8;
+        padding: 6px 0;
+      }
+
+      table.form-stack-mobile th {
+        display: block;
+        width: 100% !important;
+      }
+
+      input[type="text"],
+      input[type="password"],
+      select {
+        font-size: 16px !important; /* Évite le zoom automatique sur iPhone */
+        width: 100% !important;
+        padding: 8px;
+      }
+
+      button {
+        padding: 9px 14px;
+        font-size: 12px;
+      }
+
+      .modern-missions-shell {
+        padding: 12px;
+      }
+
+      .modern-card-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .modern-lock-form {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .modern-lock-input {
+        width: 100% !important;
+        min-width: 0 !important;
+        font-size: 16px !important;
+      }
+    }
+
+    .sign-video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #DCDCDC;
+      padding: 14px;
+      font-size: 11px;
+      line-height: 1.5;
+      pointer-events: none;
+    }
+
+    /* ==================== STYLES MODERNES POUR L'ONGLET "VOS MISSIONS" (ALLAIRE) ==================== */
+    .modern-missions-shell {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2f6 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      color: #1e293b;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .modern-missions-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .modern-missions-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .modern-missions-sub {
+      font-size: 12px;
+      color: #64748b;
+      margin: 4px 0 0 0;
+    }
+
+    .modern-pill-counter {
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .modern-mission-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .modern-mission-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .modern-mission-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .modern-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .modern-code-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #2563eb;
+      background-color: #eff6ff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .modern-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .modern-status-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .modern-status-active {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    .modern-status-upcoming {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .modern-card-desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #475569;
+      margin: 8px 0 12px 0;
+    }
+
+    .modern-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+
+    .modern-progress-wrap {
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      height: 7px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .modern-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      border-radius: 999px;
+    }
+
+    .modern-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .modern-btn {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .modern-btn:hover {
+      background-color: #1e293b;
+    }
+
+    .modern-btn-outline {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .modern-btn-outline:hover {
+      background-color: #f8fafc;
+    }
+
+    .modern-briefing-drawer {
+      margin-top: 12px;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .modern-lock-box {
+      margin-top: 12px;
+      background-color: #f1f5f9;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .modern-lock-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .modern-lock-input {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 12px !important;
+      padding: 6px 10px !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 7px !important;
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      min-width: 190px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-wrapper">
+
+    <!-- ==================== EN-TÊTE PRINCIPAL (Pages publiques) ==================== -->
+    <div id="public-header" class="site-header">
+      <img src="logo.jpg" alt="Logo Cabinet Ganimard" class="logo-img-main" onerror="this.style.display='none'">
+      <div>
+        <h1 class="site-title">Cabinet Ganimard</h1>
+        <p class="site-subtitle">Portail interne pour les agents du cabinet</p>
+      </div>
+    </div>
+
+    <!-- ==================== BARRE SUPÉRIEURE (Espaces connectés) ==================== -->
+    <div id="auth-topbar" class="user-topbar hidden">
+      <div>
+        <img src="logo.jpg" alt="Logo" class="logo-img-mini" onerror="this.style.display='none'">
+        <strong>Cabinet Ganimard</strong> — Connecté en tant que : <strong id="current-user-label"></strong>
+      </div>
+      <div>
+        <a onclick="handleLogout()">[Se déconnecter]</a>
+      </div>
+    </div>
+
+    <!-- ==================== VUE 1 : PAGE D'ACCUEIL (INDEX) ==================== -->
+    <div id="view-index" class="content-area">
+      <div class="retro-box">
+        <div class="retro-box-title">Accueil — Accès Restreint</div>
+        <p style="line-height: 1.6; margin-top: 5px;">
+          Bienvenue au <strong>Cabinet Ganimard</strong>. Si vous êtes ici, c'est que vous avez réussi la première mission et que vous avez été recommandé par un de nos agents.
+        </p>
+        <p style="line-height: 1.6;">
+          L'intranet vous permettra d'avoir accès aux missions en cours et vous donnera accès à toutes les missions futures du cabinet.
+        </p>
+        <p style="line-height: 1.6; margin-bottom: 5px;">
+          <strong>Votre objectif est de retrouver les accès à votre compte.</strong>
+        </p>
+      </div>
+
+      <!-- Emplacement préparé pour la vidéo en Langue des Signes (indice mot de passe allaire) -->
+      <div class="retro-box" style="background-color: #F4F6F9;">
+        <div class="retro-box-title">Transmission Vidéo — Indice d'Accès (Langue des Signes)</div>
+        <p style="margin: 0 0 10px 0; font-size: 11px; color: #333333; line-height: 1.45;">
+          Observez attentivement le message signé ci-dessous pour déchiffrer le mot de passe du compte <strong>allaire</strong> :
+        </p>
+
+        <div class="sign-video-slot">
+          <video id="allaire-lsf-video" controls playsinline webkit-playsinline preload="auto"
+                 onloadeddata="document.getElementById('lsf-video-placeholder').classList.add('hidden')"
+                 onerror="handleLsfVideoError()">
+            <source src="video_cabinet.mp4" type="video/mp4">
+            Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+          </video>
+          <div id="lsf-video-placeholder" class="sign-video-placeholder">
+            <div id="lsf-video-msg" style="border: 1px dashed #888888; padding: 10px 14px; background-color: rgba(30,30,30,0.85);">
+              <strong>[ CHARGEMENT DE LA VIDÉO LANGUE DES SIGNES ]</strong><br>
+              Fichier attendu : <code>video_cabinet.mp4</code>.<br>
+              <span style="font-size: 10px; color: #AAAAAA;">Si la vidéo ne démarre pas automatiquement, utilisez le lecteur ou chargez un fichier ci-dessous.</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 8px; text-align: center; font-size: 11px; color: #555555;">
+          <a href="video_cabinet.mp4" target="_blank" style="margin-right: 12px;">[Ouvrir la vidéo directement]</a>
+          <label for="lsf-video-file" style="cursor: pointer; text-decoration: underline; color: #0000EE;">
+            [Charger un fichier vidéo local]
+          </label>
+          <input type="file" id="lsf-video-file" accept="video/*" class="hidden" onchange="loadLocalLsfVideo(event)">
+        </div>
+      </div>
+
+      <!-- Note / Indice concernant l'administrateur sous la vidéo -->
+      <div class="retro-box" style="background-color: #FFFFF5; border: 1px dashed #808080; padding: 10px 14px;">
+        <p style="margin: 0; font-size: 11px; color: #222222; line-height: 1.5; font-style: italic;">
+          « L'administrateur a un souvenir merveilleux le 10 mai 1951, il y aurait 20 339 habitants ? »
+        </p>
+      </div>
+
+      <div style="margin-top: 25px; text-align: center; padding: 15px; border: 1px solid #CCCCCC; background-color: #FAFAFA;">
+        <a onclick="navigateTo('login')" style="font-size: 13px; font-weight: bold;">
+          &raquo; Accéder à la page de connexion de l'intranet
+        </a>
+      </div>
+    </div>
+
+    <!-- ==================== VUE 2 : PAGE DE CONNEXION ==================== -->
+    <div id="view-login" class="content-area hidden">
+      <p style="margin-top: 0; margin-bottom: 15px;">
+        <a onclick="navigateTo('index')">&laquo; Retour à la page d'accueil</a>
+      </p>
+
+      <div class="retro-box" style="max-width: 380px; margin: 20px auto 15px auto; background-color: #FFFFF5;">
+        <div class="retro-box-title">Note d'information</div>
+        <p style="margin: 0; line-height: 1.5; font-size: 11px;">
+          Il y a deux comptes à connaître sur ce portail, avec pour identifiants : <strong>admin</strong> et <strong>allaire</strong>.
+        </p>
+      </div>
+
+      <div class="retro-box" style="max-width: 380px; margin: 15px auto 30px auto;">
+        <div class="retro-box-title">Identification Agent</div>
+        <form onsubmit="handleLogin(event)">
+          <table class="form-stack-mobile" style="width: 100%; border-collapse: collapse;">
+            <tr>
+              <td style="padding: 6px 0; width: 120px;"><label for="username">Identifiant :</label></td>
+              <td style="padding: 6px 0;"><input type="text" id="username" autocomplete="off" style="width: 95%;" required></td>
+            </tr>
+            <tr>
+              <td style="padding: 6px 0;"><label for="password">Mot de passe :</label></td>
+              <td style="padding: 6px 0;"><input type="password" id="password" style="width: 95%;" required></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td style="padding-top: 10px;">
+                <button type="submit">Se connecter</button>
+              </td>
+            </tr>
+          </table>
+          <div id="login-error" class="error-msg hidden"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== VUE 3 : ESPACE ADMIN ==================== -->
+    <div id="view-admin" class="content-area hidden">
+      <div class="tabs-bar">
+        <button id="tab-btn-logs" class="tab-btn active" onclick="switchAdminTab('logs')">Journal des Logs (Système)</button>
+        <button id="tab-btn-agents" class="tab-btn" onclick="switchAdminTab('agents')">Liste des Agents</button>
+      </div>
+
+      <!-- Sous-vue Admin : Journal des logs -->
+      <div id="admin-tab-logs">
+        <div class="retro-box" style="padding: 10px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <strong>Total des entrées enregistrées :</strong> <span id="logs-count">0</span>
+            </div>
+            <div>
+              <label for="log-filter-cat">Catégorie :</label>
+              <select id="log-filter-cat" onchange="renderLogsTable()">
+                <option value="ALL">Toutes</option>
+                <option value="AUTH">AUTH (Connexions)</option>
+                <option value="NAV">NAV (Navigation)</option>
+                <option value="CONSULT">CONSULT (Consultations)</option>
+                <option value="SYSTEM">SYSTEM (Système)</option>
+              </select>
+              &nbsp;
+              <input type="text" id="log-filter-search" onkeyup="renderLogsTable()" style="width: 130px;" aria-label="Filtrer les logs">
+            </div>
+          </div>
+        </div>
+
+        <div style="max-height: 360px; overflow: auto; -webkit-overflow-scrolling: touch; border: 1px solid #808080;">
+          <table class="retro-table">
+            <thead>
+              <tr>
+                <th style="width: 55px;">ID</th>
+                <th style="width: 135px;">Date / Heure</th>
+                <th style="width: 75px;">Catégorie</th>
+                <th style="width: 85px;">Utilisateur</th>
+                <th>Action / Événement enregistré</th>
+              </tr>
+            </thead>
+            <tbody id="logs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sous-vue Admin : Liste des agents -->
+      <div id="admin-tab-agents" class="hidden">
+        <div class="retro-box">
+          <div class="retro-box-title">Répertoire des Agents Habilités</div>
+          <div class="table-scroll-wrap">
+            <table class="retro-table">
+              <thead>
+                <tr>
+                  <th>Matricule</th>
+                  <th>Identifiant</th>
+                  <th>Nom & Prénom</th>
+                  <th>Pseudo d'Agent</th>
+                  <th>Statut Dossier</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>AGT-001</strong></td>
+                  <td>lupin</td>
+                  <td>Lupin Arsène Raoul</td>
+                  <td><strong>Le Gentleman Cambrioleur</strong></td>
+                  <td><span class="badge-ok">DOSSIER ARCHIVÉ</span></td>
+                  <td>
+                    <button onclick="openAgentDetails('AGT-001')">Consulter la fiche</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>AGT-019</strong></td>
+                  <td>jeanleo</td>
+                  <td>Jean Léo</td>
+                  <td><strong>pologrochon</strong></td>
+                  <td><span class="badge-ok">DOSSIER VALIDÉ</span></td>
+                  <td>
+                    <button onclick="openAgentDetails('AGT-019')">Consulter la fiche</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>AGT-042</strong></td>
+                  <td>allaire</td>
+                  <td id="admin-agent-row-fullname">Allaire (En attente)</td>
+                  <td id="admin-agent-row-alias"><em>Non renseigné</em></td>
+                  <td id="admin-agent-row-status"><span class="badge-warn">EN ATTENTE</span></td>
+                  <td>
+                    <button onclick="openAgentDetails('AGT-042')">Consulter la fiche</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Fiche détaillée de l'agent sélectionné -->
+        <div id="agent-detail-panel" class="retro-box hidden" style="background-color: #FFFFF8; border: 1px solid #666666;">
+          <div class="retro-box-title" style="display: flex; justify-content: space-between; align-items: center;">
+            <span id="agent-detail-panel-title">FICHE INDIVIDUELLE : AGENT ALLAIRE (AGT-042)</span>
+            <a onclick="closeAgentDetails()" style="font-weight: normal; font-size: 11px;">[Fermer]</a>
+          </div>
+
+          <div id="agent-allaire-actions-bar" style="background-color: #EFEFEF; border: 1px solid #CCCCCC; padding: 8px; margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;">
+            <div>
+              <button onclick="downloadAllairePDF('admin')">Télécharger la fiche en PDF (.pdf)</button>
+            </div>
+            <div>
+              <button onclick="resetAllaireProfile()" style="color: #990000;">Réinitialiser la fiche (re-tester 1ère connexion)</button>
+            </div>
+          </div>
+
+          <div id="admin-agent-detail-content"></div>
+
+          <div id="admin-agent-availability-section" style="margin-top: 15px; border-top: 1px solid #999999; padding-top: 12px;">
+            <div style="font-weight: bold; margin-bottom: 6px; font-size: 12px;">
+              Calendrier des Disponibilités (Missions proposées par le cabinet) :
+            </div>
+            <div id="admin-agent-availability-content"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VUE 4 : ESPACE ALLAIRE ==================== -->
+    <div id="view-allaire" class="content-area hidden">
+
+      <!-- ÉTAPE 1 : FORMULAIRE DE PREMIÈRE CONNEXION -->
+      <div id="allaire-onboarding-step" class="hidden">
+        <div class="retro-box" style="background-color: #FFFFF5; border: 1px solid #808080;">
+          <div class="retro-box-title" style="background-color: #E8E4C8;">Première Connexion — Enregistrement Obligatoire du Dossier Agent</div>
+          <p style="margin-top: 0; line-height: 1.5;">
+            <strong>Bravo, tu as trouvé l'accès à ton compte !</strong><br>
+            Avant d'accéder aux archives des missions du <strong>Cabinet Ganimard</strong>, vous devez obligatoirement compléter votre fiche d'identification personnelle.
+          </p>
+
+          <div id="leo-live-feedback" class="hidden"></div>
+
+          <form id="allaire-onboarding-form" onsubmit="submitAllaireOnboarding(event)">
+            <table class="retro-table form-stack-mobile" style="margin-bottom: 12px;">
+              <tr>
+                <th colspan="2" style="background-color: #D8E0E8;">1. Identité & Nom de Code</th>
+              </tr>
+              <tr>
+                <td style="width: 240px;"><label for="f-nom"><strong>Nom * :</strong></label></td>
+                <td><input type="text" id="f-nom" value="" autocomplete="off" style="width: 95%;" required></td>
+              </tr>
+              <tr>
+                <td><label for="f-prenom"><strong>Prénom * :</strong></label></td>
+                <td><input type="text" id="f-prenom" value="" autocomplete="off" style="width: 95%;" required></td>
+              </tr>
+              <tr>
+                <td><label for="f-pseudo"><strong>Pseudo d'agent * :</strong></label></td>
+                <td><input type="text" id="f-pseudo" value="" autocomplete="off" style="width: 95%;" required></td>
+              </tr>
+
+              <tr>
+                <th colspan="2" style="background-color: #D8E0E8;">2. Questionnaire Personnel & Préférences</th>
+              </tr>
+              <tr>
+                <td><label for="f-fleurs"><strong>Fleur préférée * :</strong></label></td>
+                <td><input type="text" id="f-fleurs" value="" autocomplete="off" style="width: 95%;" required></td>
+              </tr>
+              <tr>
+                <td><label for="f-couleur"><strong>Couleur préférée * :</strong></label></td>
+                <td><input type="text" id="f-couleur" value="" autocomplete="off" style="width: 95%;" required></td>
+              </tr>
+              <tr>
+                <td><label for="f-musique"><strong>Musique préférée * :</strong></label></td>
+                <td><input type="text" id="f-musique" value="" autocomplete="off" style="width: 95%;" required></td>
+              </tr>
+              <tr>
+                <td><label for="f-boisson"><strong>Boisson préférée * :</strong></label></td>
+                <td><input type="text" id="f-boisson" value="" autocomplete="off" style="width: 95%;" required></td>
+              </tr>
+              <tr>
+                <td><label for="f-animal"><strong>Animal préféré * :</strong></label></td>
+                <td><input type="text" id="f-animal" value="" autocomplete="off" style="width: 95%;" required></td>
+              </tr>
+              <tr>
+                <td><label for="f-lieu"><strong>Lieu que vous aimez le plus ou que vous aimeriez visiter * :</strong></label></td>
+                <td><input type="text" id="f-lieu" value="" autocomplete="off" style="width: 95%;" required></td>
+              </tr>
+              <tr>
+                <td><label for="f-film"><strong>Film préféré * :</strong></label></td>
+                <td><input type="text" id="f-film" value="" autocomplete="off" style="width: 95%;" required></td>
+              </tr>
+              <tr>
+                <td><label for="f-plat"><strong>Plat ou fast-food préféré * :</strong></label></td>
+                <td><input type="text" id="f-plat" value="" autocomplete="off" style="width: 95%;" required></td>
+              </tr>
+              <tr>
+                <td><strong>Est-ce que Léo est incroyable ? * :</strong></td>
+                <td>
+                  <label style="margin-right: 18px; cursor: pointer;">
+                    <input type="radio" name="f-leo" value="Oui" onchange="handleLeoChoice('Oui')" required> <strong>Oui</strong>
+                  </label>
+                  <label style="cursor: pointer;">
+                    <input type="radio" name="f-leo" value="Non" onchange="handleLeoChoice('Non')" required> <strong>Non</strong>
+                  </label>
+                </td>
+              </tr>
+            </table>
+
+            <!-- ==================== 3. CALENDRIER DE DISPONIBILITÉS (INTÉGRÉ AU FORMULAIRE) ==================== -->
+            <div class="retro-box" style="margin-top: 14px; background-color: #FFFFFF;">
+              <div class="retro-box-title" style="background-color: #D8E0E8;">3. Calendrier de Disponibilités — Affectation aux Missions</div>
+              <p style="margin-top: 0; font-size: 11px; color: #444444;">
+                Indiquez vos disponibilités avant de valider votre dossier : vous pouvez cumuler <strong>des jours précis</strong> (ex. : le 12 décembre) et <strong>des périodes complètes</strong> (ex. : du 1er au 21 janvier) en choisissant le jour, le mois, l'année et le créneau horaire :
+              </p>
+
+              <div style="background-color: #EFEFEF; border: 1px solid #CCCCCC; padding: 10px; margin-bottom: 10px;">
+                <div style="margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed #B0B0B0; font-size: 11px;">
+                  <label style="margin-right: 16px; cursor: pointer;">
+                    <input type="radio" name="avail-mode" value="single" checked onchange="toggleAvailMode('single')"> <strong>Par jour précis</strong>
+                  </label>
+                  <label style="cursor: pointer;">
+                    <input type="radio" name="avail-mode" value="period" onchange="toggleAvailMode('period')"> <strong>Par période (du ... au ...)</strong>
+                  </label>
+                </div>
+
+                <!-- Formulaire Mode 1 : Jour précis -->
+                <div id="avail-mode-single-box" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;">
+                  <div>
+                    <label for="avail-day" style="font-size: 11px;"><strong>Jour :</strong></label><br>
+                    <select id="avail-day" style="margin-top: 3px;"></select>
+                  </div>
+                  <div>
+                    <label for="avail-month" style="font-size: 11px;"><strong>Mois :</strong></label><br>
+                    <select id="avail-month" style="margin-top: 3px;"></select>
+                  </div>
+                  <div>
+                    <label for="avail-year" style="font-size: 11px;"><strong>Année :</strong></label><br>
+                    <select id="avail-year" style="margin-top: 3px;"></select>
+                  </div>
+                  <div>
+                    <label for="avail-slot" style="font-size: 11px;"><strong>Créneau :</strong></label><br>
+                    <select id="avail-slot" style="margin-top: 3px;">
+                      <option value="Journée complète (08h-20h)">Journée complète (08h-20h)</option>
+                      <option value="Matin (08h-12h)">Matin (08h-12h)</option>
+                      <option value="Après-midi (14h-18h)">Après-midi (14h-18h)</option>
+                      <option value="Soirée / Nuit (19h-00h)">Soirée / Nuit (19h-00h)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <button type="button" onclick="addAllaireDateAvailability()" style="font-weight: bold;">+ Ajouter ce jour précis</button>
+                  </div>
+                </div>
+
+                <!-- Formulaire Mode 2 : Période -->
+                <div id="avail-mode-period-box" class="hidden">
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 6px;">
+                    <div style="background-color: #E4E4E4; padding: 5px 8px; border: 1px solid #C0C0C0;">
+                      <div style="font-size: 10px; font-weight: bold; margin-bottom: 3px;">DATE DE DÉBUT (DU) :</div>
+                      <select id="avail-start-day"></select>
+                      <select id="avail-start-month"></select>
+                      <select id="avail-start-year"></select>
+                    </div>
+                    <div style="background-color: #E4E4E4; padding: 5px 8px; border: 1px solid #C0C0C0;">
+                      <div style="font-size: 10px; font-weight: bold; margin-bottom: 3px;">DATE DE FIN (AU) :</div>
+                      <select id="avail-end-day"></select>
+                      <select id="avail-end-month"></select>
+                      <select id="avail-end-year"></select>
+                    </div>
+                    <div>
+                      <label for="avail-period-slot" style="font-size: 11px;"><strong>Créneau sur la période :</strong></label><br>
+                      <select id="avail-period-slot" style="margin-top: 3px;">
+                        <option value="Journée complète (08h-20h)">Journée complète (08h-20h)</option>
+                        <option value="Matin (08h-12h)">Matin (08h-12h)</option>
+                        <option value="Après-midi (14h-18h)">Après-midi (14h-18h)</option>
+                        <option value="Soirée / Nuit (19h-00h)">Soirée / Nuit (19h-00h)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <button type="button" onclick="addAllairePeriodAvailability()" style="font-weight: bold;">+ Ajouter cette période</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="margin-top: 8px; padding-top: 6px; border-top: 1px dashed #B0B0B0;">
+                  <label for="avail-note-input" style="font-size: 11px;"><strong>Précision / Note horaire globale (optionnel) :</strong></label><br>
+                  <input type="text" id="avail-note-input" value="" autocomplete="off" style="width: 96%; margin-top: 3px;">
+                </div>
+              </div>
+
+              <div style="overflow-x: auto; margin-bottom: 6px;">
+                <table class="retro-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 95px;">Type</th>
+                      <th style="width: 195px;">Date ou Période</th>
+                      <th>Créneau horaire</th>
+                      <th style="width: 110px;">Statut</th>
+                      <th style="width: 80px;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="allaire-calendar-tbody"></tbody>
+                </table>
+              </div>
+
+              <div id="avail-save-feedback" class="hidden" style="margin-top: 8px; font-size: 11px; color: #006600; font-weight: bold;"></div>
+            </div>
+
+            <div style="text-align: right;">
+              <button type="submit" style="font-weight: bold; padding: 6px 14px;">Valider et enregistrer mon dossier &raquo;</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ÉTAPE 2 : PORTAIL AGENT ALLAIRE (APRÈS ENREGISTREMENT) -->
+      <div id="allaire-portal-step" class="hidden">
+        <div class="tabs-bar">
+          <button id="allaire-tab-btn-general" class="tab-btn active" onclick="switchAllaireTab('general')">Espace Général & Archives</button>
+          <button id="allaire-tab-btn-vosmissions" class="tab-btn" onclick="switchAllaireTab('vosmissions')">Vos missions</button>
+        </div>
+
+        <!-- ==================== ONGLET 1 : ESPACE GÉNÉRAL ==================== -->
+        <div id="allaire-tab-general">
+          <div id="allaire-portal-leo-banner" class="hidden"></div>
+
+          <div class="retro-box" style="background-color: #F0F7F0; border: 1px solid #669966;">
+            <div class="retro-box-title" style="background-color: #D8E8D8;">Accès Validé — Espace Agent</div>
+            <p style="margin: 5px 0; font-size: 13px;">
+              <strong>Bravo, tu as trouvé !</strong> Bienvenue <span id="allaire-welcome-name">Agent Allaire</span>.
+            </p>
+            <p style="margin: 5px 0 10px 0; font-size: 11px; color: #333333;">
+              Votre dossier personnel et vos disponibilités sont enregistrés dans les archives du Cabinet Ganimard. Vous pouvez les consulter, les télécharger en PDF ci-dessous et accéder aux anciennes missions.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button onclick="toggleAllaireOwnProfile()">Voir ma fiche enregistrée</button>
+              <button onclick="downloadAllairePDF('allaire')">Télécharger ma fiche en PDF (.pdf)</button>
+            </div>
+
+            <div id="allaire-own-profile-box" class="hidden" style="margin-top: 12px; background-color: #FFFFF8; border: 1px solid #999999; padding: 10px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <strong>Récapitulatif de votre fiche enregistrée (AGT-042)</strong>
+                <a onclick="toggleAllaireOwnProfile()" style="font-size: 11px;">[Masquer]</a>
+              </div>
+              <div id="allaire-own-profile-content"></div>
+            </div>
+          </div>
+
+          <!-- ==================== BASE DE CONNAISSANCE DES MISSIONS ==================== -->
+          <div class="retro-box">
+            <div class="retro-box-title">Base de Connaissance — Archives des Anciennes Missions</div>
+            <p style="margin-top: 0; font-size: 11px; color: #444444;">
+              Sélectionnez un dossier d'archive ci-dessous pour consulter le rapport de synthèse de l'enquête :
+            </p>
+
+            <div class="table-scroll-wrap">
+              <table class="retro-table">
+                <thead>
+                  <tr>
+                    <th style="width: 95px;">Code Dossier</th>
+                    <th>Intitulé de la Mission</th>
+                    <th style="width: 85px;">Année</th>
+                    <th style="width: 110px;">Statut</th>
+                    <th style="width: 85px;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="missions-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Lecteur de dossier de mission -->
+          <div id="mission-reader" class="retro-box hidden" style="background-color: #FFFFF5; border: 1px solid #808080;">
+            <div class="retro-box-title" style="display: flex; justify-content: space-between; align-items: center;">
+              <span id="mission-reader-title">RAPPORT DE MISSION</span>
+              <a onclick="closeMissionReader()" style="font-weight: normal; font-size: 11px;">[Fermer le dossier]</a>
+            </div>
+            <div id="mission-reader-meta" style="font-size: 11px; color: #555555; margin-bottom: 10px; border-bottom: 1px dashed #CCCCCC; padding-bottom: 6px;"></div>
+            <div id="mission-reader-body" style="line-height: 1.6; font-size: 12px;"></div>
+          </div>
+        </div>
+
+        <!-- ==================== ONGLET 2 : VOS MISSIONS (DESIGN MODERNE) ==================== -->
+        <div id="allaire-tab-vosmissions" class="hidden">
+          <div class="modern-missions-shell">
+            <div class="modern-missions-header">
+              <div>
+                <h2 class="modern-missions-title">Vos missions assignées</h2>
+                <p class="modern-missions-sub">Suivi opérationnel en temps réel des ordres de mission confiés à l'agent Allaire.</p>
+              </div>
+              <span class="modern-pill-counter" id="vos-missions-counter">3 missions assignées</span>
+            </div>
+
+            <div id="vos-missions-list" class="modern-mission-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PIED DE PAGE ==================== -->
+    <div class="footer-bar">
+      Cabinet Ganimard &copy; 2001-2004 — Réseau Intranet Sécurisé — Toute connexion est enregistrée.
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION DES COMPTES & ARCHIVES DES MISSIONS
+    // =========================================================================
+    const ACCOUNTS = {
+      admin: {
+        password: 'Leshalles',
+        role: 'admin',
+        displayName: 'Administrateur Système (admin)'
+      },
+      allaire: {
+        password: 'lupin ruse',
+        role: 'allaire',
+        displayName: 'Agent Allaire (allaire)'
+      }
+    };
+
+    const ARCHIVED_MISSIONS = [
+      {
+        code: 'MSN-1998-04',
+        title: 'L\'Affaire du Carnet de la Rue de Rivoli',
+        year: '1998',
+        status: 'CLASSÉE / RÉSOLUE',
+        officer: 'Inspecteur Ganimard',
+        summary: 'Disparition d\'un carnet chiffré appartenant à un attaché d\'ambassade. L\'enquête a permis d\'identifier un intermédiaire opérant depuis la gare Saint-Lazare. Les documents ont été récupérés sans incident diplomatique.'
+      },
+      {
+        code: 'MSN-2000-11',
+        title: 'Surveillance du Cercle des Antiquaires',
+        year: '2000',
+        status: 'CLASSÉE / RÉSOLUE',
+        officer: 'Agent Senior Delacroix',
+        summary: 'Infiltration discrète lors d\'une vente privée place des Vosges. Trois œuvres déclarées volées à Lyon ont été localisées et restituées aux autorités compétentes.'
+      },
+      {
+        code: 'MSN-2002-07',
+        title: 'Le Courrier de l\'Express de Minuit',
+        year: '2002',
+        status: 'ARCHIVÉE',
+        officer: 'Inspecteur Ganimard',
+        summary: 'Interception et authentification d\'une correspondance codée transitant entre Paris et Bruxelles. Le réseau de faussaires a été démantelé en collaboration avec la brigade financière.'
+      },
+      {
+        code: 'MSN-2003-02',
+        title: 'Protocole Fantôme — Opération Bastille',
+        year: '2003',
+        status: 'CONFIDENTIEL',
+        officer: 'Cellule Spéciale',
+        summary: 'Vérification des accès physiques et téléphoniques d\'un immeuble de bureaux boulevard Beaumarchais. Aucune fuite d\'information n\'a été constatée à l\'issue des 14 jours d\'observation.'
+      }
+    ];
+
+    const STORAGE_KEY_LOGS = 'cabinet_ganimard_logs_v1';
+    const STORAGE_KEY_ALLAIRE_PROFILE = 'cabinet_ganimard_allaire_profile_v4';
+    const STORAGE_KEY_ALLAIRE_AVAIL = 'cabinet_ganimard_allaire_avail_v2';
+    const LOCKED_MISSIONS_PASSWORD = 'ganimard2004';
+
+    const FIXED_AGENTS_PROFILES = {
+      'AGT-001': {
+        matricule: 'AGT-001',
+        identifiant: 'lupin',
+        nom: 'Lupin (né Raoul d\'Andrésy)',
+        prenom: 'Arsène Raoul',
+        pseudo: 'Le Gentleman Cambrioleur',
+        isLupinBio: true,
+        naissance: '1874 (fils de Théophraste Lupin, professeur de boxe, d\'escrime et de gymnastique, et d\'Henriette d\'Andrésy)',
+        formation: 'Études classiques (latin, grec), droit, médecine, dermatologie, prestidigitation, savate et ju-jitsu.',
+        identitesConnues: 'Raoul d\'Andrésy, Horace Velmont, Prince Serge Rénine, Don Luis Perenna (Légion étrangère), M. Lenormand (chef de la Sûreté), Raoul d\'Avenac, Capitaine Cocorico, André de Savery (plus de 47 pseudonymes recensés).',
+        biographie: [
+          'Né en 1874 d\'Henriette d\'Andrésy et de Théophraste Lupin, le jeune Raoul grandit auprès de sa mère qui travaille comme domestique chez la famille Dreux-Soubise. Indigné par les humiliations subies par sa mère, il commet son tout premier coup d\'éclat en dérobant le célèbre Collier de la Reine Marie-Antoinette.',
+          'Recueilli ensuite par sa nourrice Victoire après le décès de sa mère en 1886, il se forge une culture encyclopédique et maîtrise l\'art du déguisement, du grimage et des sports de combat.',
+          'Sous l\'influence de Joséphine Balsamo (la comtesse de Cagliostro), il découvre l\'univers hors-la-loi avant de s\'en éloigner par refus de la cruauté — Lupin s\'impose en effet un code d\'honneur strict : ne jamais tuer ni verser le sang. Il épouse Clarisse d\'Étigues, dont il a un fils, Jean, enlevé peu après sa naissance par la comtesse de Cagliostro.',
+          'Devenu le célèbre « gentleman-cambrioleur » sous la plume de son biographe Maurice Leblanc (dès 1905 dans Je sais tout), il défie avec panache l\'inspecteur Justin Ganimard et le détective britannique Herlock Sholmès, résolvant notamment le secret de l\'Aiguille creuse d\'Étretat et de la fortune des rois de France.',
+          'Après la disparition tragique de Raymonde de Saint-Véran et l\'affaire Kesselbach, il simule sa mort, s\'engage dans la Légion étrangère sous le nom de Don Luis Perenna, puis met son génie de la déduction au service des grandes énigmes criminelles et de la Sûreté.'
+        ]
+      },
+      'AGT-019': {
+        matricule: 'AGT-019',
+        identifiant: 'jeanleo',
+        nom: 'Jean',
+        prenom: 'Léo',
+        pseudo: 'pologrochon',
+        fleurs: 'Lavande',
+        couleur: 'Violet',
+        musique: 'Fooled by Love — Mac DeMarco',
+        boisson: 'Café',
+        animal: 'Ourse',
+        lieu: 'Montmartre',
+        film: 'Le Petit Prince',
+        plat: 'Les lasagnes',
+        leoIncroyable: 'Non',
+        registeredAt: 'Dossier permanent — Cabinet Ganimard'
+      }
+    };
+
+    const MONTHS_FR = [
+      { value: 1, label: 'Janvier' },
+      { value: 2, label: 'Février' },
+      { value: 3, label: 'Mars' },
+      { value: 4, label: 'Avril' },
+      { value: 5, label: 'Mai' },
+      { value: 6, label: 'Juin' },
+      { value: 7, label: 'Juillet' },
+      { value: 8, label: 'Août' },
+      { value: 9, label: 'Septembre' },
+      { value: 10, label: 'Octobre' },
+      { value: 11, label: 'Novembre' },
+      { value: 12, label: 'Décembre' }
+    ];
+
+    let currentSessionUser = null;
+    let currentView = 'index';
+    let currentAllaireTab = 'general';
+    let unlockedExtraMissions = false;
+
+    // =========================================================================
+    // 2. UTILITAIRES & SYSTÈME DE LOGS PERSISTANT
+    // =========================================================================
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatTimestamp(date) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+    }
+
+    function getLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_LOGS);
+        if (raw) {
+          return JSON.parse(raw);
+        }
+      } catch (e) {
+        // Ignorer si localStorage est indisponible
+      }
+      const initialLogs = [
+        {
+          id: '0001',
+          timestamp: '14/09/2004 08:00:00',
+          category: 'SYSTEM',
+          user: 'SYSTEM',
+          action: 'Initialisation du serveur intranet du Cabinet Ganimard.'
+        },
+        {
+          id: '0002',
+          timestamp: '14/09/2004 08:05:12',
+          category: 'SYSTEM',
+          user: 'admin',
+          action: 'Création des accès agents et verrouillage des archives.'
+        }
+      ];
+      try {
+        localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(initialLogs));
+      } catch (e) {
+        // Ignorer
+      }
+      return initialLogs;
+    }
+
+    function recordLog(category, user, action) {
+      try {
+        const logs = getLogs();
+        const nextId = String(logs.length + 1).padStart(4, '0');
+        const entry = {
+          id: nextId,
+          timestamp: formatTimestamp(new Date()),
+          category: category,
+          user: user || 'Anonyme',
+          action: action
+        };
+        logs.push(entry);
+        localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(logs));
+        if (currentSessionUser === 'admin' && currentView === 'admin') {
+          renderLogsTable();
+        }
+      } catch (e) {
+        // Ignorer si le stockage local est bloqué
+      }
+    }
+
+    // =========================================================================
+    // 3. PROFIL DE L'AGENT ALLAIRE & THÈME LÉO
+    // =========================================================================
+    function getAllaireProfile() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_ALLAIRE_PROFILE);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveAllaireProfile(profile) {
+      try {
+        localStorage.setItem(STORAGE_KEY_ALLAIRE_PROFILE, JSON.stringify(profile));
+      } catch (e) {
+        // Ignorer
+      }
+    }
+
+    function applyLeoTheme(choice) {
+      document.body.classList.remove('theme-leo-oui', 'theme-leo-non');
+      if (choice === 'Oui') {
+        document.body.classList.add('theme-leo-oui');
+      } else if (choice === 'Non') {
+        document.body.classList.add('theme-leo-non');
+      }
+    }
+
+    function handleLeoChoice(choice) {
+      applyLeoTheme(choice);
+      const feedback = document.getElementById('leo-live-feedback');
+      if (!feedback) return;
+
+      feedback.classList.remove('hidden', 'leo-banner-oui', 'leo-banner-non');
+      if (choice === 'Oui') {
+        feedback.classList.add('leo-banner-oui');
+        feedback.textContent = 'Réponse validée : Vous gagnez des points ! (+100 pts)';
+      } else {
+        feedback.classList.add('leo-banner-non');
+        feedback.textContent = 'Réponse enregistrée : Vous perdez des points ! (-100 pts)';
+      }
+    }
+
+    function buildAllaireProfileHTML(p) {
+      if (!p) {
+        return '<p style="margin: 0; color: #993300;"><strong>Dossier non complété :</strong> L\'agent Allaire ne s\'est pas encore enregistré lors de sa première connexion.</p>';
+      }
+      const leoBadge = p.leoIncroyable === 'Oui'
+        ? '<span class="badge-ok">Oui (Vous gagnez des points !)</span>'
+        : '<span class="badge-err">Non (Vous perdez des points !)</span>';
+
+      return `
+        <table class="retro-table">
+          <tr>
+            <th colspan="2" style="background-color: #D8E0E8;">Identité Officielle & Enregistrement</th>
+          </tr>
+          <tr>
+            <td style="width: 240px;"><strong>Nom :</strong></td>
+            <td>${escapeHTML(p.nom)}</td>
+          </tr>
+          <tr>
+            <td><strong>Prénom :</strong></td>
+            <td>${escapeHTML(p.prenom)}</td>
+          </tr>
+          <tr>
+            <td><strong>Pseudo d'agent :</strong></td>
+            <td><strong>${escapeHTML(p.pseudo)}</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Date d'enregistrement :</strong></td>
+            <td>${escapeHTML(p.registeredAt)}</td>
+          </tr>
+          <tr>
+            <th colspan="2" style="background-color: #D8E0E8;">Réponses au Questionnaire Personnel</th>
+          </tr>
+          <tr>
+            <td><strong>Fleur préférée :</strong></td>
+            <td>${escapeHTML(p.fleurs)}</td>
+          </tr>
+          <tr>
+            <td><strong>Couleur préférée :</strong></td>
+            <td>${escapeHTML(p.couleur)}</td>
+          </tr>
+          <tr>
+            <td><strong>Musique préférée :</strong></td>
+            <td>${escapeHTML(p.musique)}</td>
+          </tr>
+          <tr>
+            <td><strong>Boisson préférée :</strong></td>
+            <td>${escapeHTML(p.boisson)}</td>
+          </tr>
+          <tr>
+            <td><strong>Animal préféré :</strong></td>
+            <td>${escapeHTML(p.animal)}</td>
+          </tr>
+          <tr>
+            <td><strong>Lieu aimé ou à visiter :</strong></td>
+            <td>${escapeHTML(p.lieu)}</td>
+          </tr>
+          <tr>
+            <td><strong>Film préféré :</strong></td>
+            <td>${escapeHTML(p.film)}</td>
+          </tr>
+          <tr>
+            <td><strong>Plat ou fast-food préféré :</strong></td>
+            <td>${escapeHTML(p.plat)}</td>
+          </tr>
+          <tr>
+            <td><strong>Est-ce que Léo est incroyable ? :</strong></td>
+            <td>${leoBadge}</td>
+          </tr>
+        </table>
+      `;
+    }
+
+    function submitAllaireOnboarding(event) {
+      event.preventDefault();
+      const leoRadio = document.querySelector('input[name="f-leo"]:checked');
+      const leoValue = leoRadio ? leoRadio.value : 'Non';
+
+      const noteInput = document.getElementById('avail-note-input');
+      const availData = getAllaireAvailability();
+      if (noteInput) {
+        availData.note = noteInput.value.trim();
+        saveAllaireAvailability(availData);
+      }
+
+      const profile = {
+        nom: document.getElementById('f-nom').value.trim(),
+        prenom: document.getElementById('f-prenom').value.trim(),
+        pseudo: document.getElementById('f-pseudo').value.trim(),
+        fleurs: document.getElementById('f-fleurs').value.trim(),
+        couleur: document.getElementById('f-couleur').value.trim(),
+        musique: document.getElementById('f-musique').value.trim(),
+        boisson: document.getElementById('f-boisson').value.trim(),
+        animal: document.getElementById('f-animal').value.trim(),
+        lieu: document.getElementById('f-lieu').value.trim(),
+        film: document.getElementById('f-film').value.trim(),
+        plat: document.getElementById('f-plat').value.trim(),
+        leoIncroyable: leoValue,
+        registeredAt: formatTimestamp(new Date())
+      };
+
+      saveAllaireProfile(profile);
+      recordLog('SYSTEM', 'allaire', `Première connexion complétée : ${profile.prenom} ${profile.nom} (Pseudo: ${profile.pseudo}) — Léo incroyable: ${profile.leoIncroyable} — ${availData.entries.length} disponibilité(s) enregistrée(s).`);
+      renderAllaireView();
+    }
+
+    function toggleAllaireOwnProfile() {
+      const box = document.getElementById('allaire-own-profile-box');
+      if (!box) return;
+      if (box.classList.contains('hidden')) {
+        const p = getAllaireProfile();
+        document.getElementById('allaire-own-profile-content').innerHTML =
+          buildAllaireProfileHTML(p) +
+          '<div style="margin-top: 10px; font-weight: bold; font-size: 11px;">Disponibilités enregistrées :</div>' +
+          buildAdminAvailabilityHTML();
+        box.classList.remove('hidden');
+        recordLog('CONSULT', 'allaire', 'Consultation de sa propre fiche agent.');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 4. CALENDRIER DE DISPONIBILITÉS (JOURS PRÉCIS + PÉRIODES CUMULABLES)
+    // =========================================================================
+    function getAllaireAvailability() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_ALLAIRE_AVAIL);
+        if (!raw) {
+          return { entries: [], note: '' };
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.entries)) parsed.entries = [];
+        if (typeof parsed.note !== 'string') parsed.note = '';
+        return parsed;
+      } catch (e) {
+        return { entries: [], note: '' };
+      }
+    }
+
+    function saveAllaireAvailability(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY_ALLAIRE_AVAIL, JSON.stringify(data));
+      } catch (e) {
+        // Ignorer
+      }
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function getMonthLabel(mNum) {
+      const found = MONTHS_FR.find((m) => m.value === Number(mNum));
+      return found ? found.label : String(mNum);
+    }
+
+    function formatDisplayDate(day, month, year) {
+      return `${pad2(day)} ${getMonthLabel(month)} ${year} (${pad2(day)}/${pad2(month)}/${year})`;
+    }
+
+    function populateDateSelectors() {
+      const dayIds = ['avail-day', 'avail-start-day', 'avail-end-day'];
+      const monthIds = ['avail-month', 'avail-start-month', 'avail-end-month'];
+      const yearIds = ['avail-year', 'avail-start-year', 'avail-end-year'];
+
+      const now = new Date();
+      const curDay = now.getDate();
+      const curMonth = now.getMonth() + 1;
+      const curYear = now.getFullYear();
+
+      dayIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el || el.options.length > 0) return;
+        for (let d = 1; d <= 31; d++) {
+          const opt = document.createElement('option');
+          opt.value = String(d);
+          opt.textContent = pad2(d);
+          if (d === curDay) opt.selected = true;
+          el.appendChild(opt);
+        }
+      });
+
+      monthIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el || el.options.length > 0) return;
+        MONTHS_FR.forEach((m) => {
+          const opt = document.createElement('option');
+          opt.value = String(m.value);
+          opt.textContent = m.label;
+          if (m.value === curMonth) opt.selected = true;
+          el.appendChild(opt);
+        });
+      });
+
+      yearIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el || el.options.length > 0) return;
+        for (let y = 2001; y <= 2030; y++) {
+          const opt = document.createElement('option');
+          opt.value = String(y);
+          opt.textContent = String(y);
+          if (y === curYear) opt.selected = true;
+          el.appendChild(opt);
+        }
+      });
+    }
+
+    function toggleAvailMode(mode) {
+      const singleBox = document.getElementById('avail-mode-single-box');
+      const periodBox = document.getElementById('avail-mode-period-box');
+      if (!singleBox || !periodBox) return;
+      if (mode === 'period') {
+        singleBox.classList.add('hidden');
+        periodBox.classList.remove('hidden');
+      } else {
+        periodBox.classList.add('hidden');
+        singleBox.classList.remove('hidden');
+      }
+    }
+
+    function isValidCalendarDate(day, month, year) {
+      const dt = new Date(year, month - 1, day);
+      return dt.getFullYear() === year && dt.getMonth() === (month - 1) && dt.getDate() === day;
+    }
+
+    function showAvailFeedback(msg, isError) {
+      const fb = document.getElementById('avail-save-feedback');
+      if (!fb) return;
+      fb.textContent = msg;
+      fb.style.color = isError ? '#CC0000' : '#006600';
+      fb.classList.remove('hidden');
+    }
+
+    function addAllaireDateAvailability() {
+      const day = parseInt(document.getElementById('avail-day').value, 10);
+      const month = parseInt(document.getElementById('avail-month').value, 10);
+      const year = parseInt(document.getElementById('avail-year').value, 10);
+      const slot = document.getElementById('avail-slot').value;
+
+      if (!isValidCalendarDate(day, month, year)) {
+        showAvailFeedback('Date invalide pour ce mois (ex. 31 février). Veuillez vérifier le jour.', true);
+        return;
+      }
+
+      const sortKey = `${year}-${pad2(month)}-${pad2(day)}`;
+      const label = `Le ${formatDisplayDate(day, month, year)}`;
+
+      const data = getAllaireAvailability();
+      data.entries.push({
+        id: 'AV-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        type: 'single',
+        label: label,
+        slot: slot,
+        sortKey: sortKey
+      });
+      data.entries.sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+      saveAllaireAvailability(data);
+
+      recordLog('SYSTEM', 'allaire', `Ajout d'une disponibilité précise : ${label} (${slot}).`);
+      showAvailFeedback(`Jour précis ajouté : ${label} — ${slot}.`, false);
+      renderAllaireCalendar();
+    }
+
+    function addAllairePeriodAvailability() {
+      const sDay = parseInt(document.getElementById('avail-start-day').value, 10);
+      const sMonth = parseInt(document.getElementById('avail-start-month').value, 10);
+      const sYear = parseInt(document.getElementById('avail-start-year').value, 10);
+
+      const eDay = parseInt(document.getElementById('avail-end-day').value, 10);
+      const eMonth = parseInt(document.getElementById('avail-end-month').value, 10);
+      const eYear = parseInt(document.getElementById('avail-end-year').value, 10);
+
+      const slot = document.getElementById('avail-period-slot').value;
+
+      if (!isValidCalendarDate(sDay, sMonth, sYear) || !isValidCalendarDate(eDay, eMonth, eYear)) {
+        showAvailFeedback('Une des deux dates de la période n\'existe pas dans le calendrier.', true);
+        return;
+      }
+
+      const startDate = new Date(sYear, sMonth - 1, sDay);
+      const endDate = new Date(eYear, eMonth - 1, eDay);
+
+      if (endDate < startDate) {
+        showAvailFeedback('La date de fin doit être postérieure ou égale à la date de début.', true);
+        return;
+      }
+
+      const sortKey = `${sYear}-${pad2(sMonth)}-${pad2(sDay)}`;
+      const label = `Du ${pad2(sDay)}/${pad2(sMonth)}/${sYear} au ${pad2(eDay)}/${pad2(eMonth)}/${eYear}`;
+
+      const data = getAllaireAvailability();
+      data.entries.push({
+        id: 'AV-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        type: 'period',
+        label: label,
+        slot: slot,
+        sortKey: sortKey
+      });
+      data.entries.sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+      saveAllaireAvailability(data);
+
+      recordLog('SYSTEM', 'allaire', `Ajout d'une période de disponibilité : ${label} (${slot}).`);
+      showAvailFeedback(`Période ajoutée : ${label} — ${slot}.`, false);
+      renderAllaireCalendar();
+    }
+
+    function removeAllaireAvailability(entryId) {
+      const data = getAllaireAvailability();
+      const target = data.entries.find((e) => e.id === entryId);
+      data.entries = data.entries.filter((e) => e.id !== entryId);
+      saveAllaireAvailability(data);
+
+      if (target) {
+        recordLog('SYSTEM', 'allaire', `Suppression d'une disponibilité : ${target.label} (${target.slot}).`);
+        showAvailFeedback(`Disponibilité supprimée : ${target.label}.`, false);
+      }
+      renderAllaireCalendar();
+    }
+
+    function saveAllaireAvailabilityNote() {
+      const noteInput = document.getElementById('avail-note-input');
+      if (!noteInput) return;
+      const data = getAllaireAvailability();
+      data.note = noteInput.value.trim();
+      saveAllaireAvailability(data);
+      recordLog('SYSTEM', 'allaire', 'Mise à jour de la note horaire des disponibilités.');
+      showAvailFeedback('Note horaire enregistrée et transmise au cabinet.', false);
+    }
+
+    function renderAllaireCalendar() {
+      populateDateSelectors();
+      const tbody = document.getElementById('allaire-calendar-tbody');
+      const noteInput = document.getElementById('avail-note-input');
+      if (!tbody) return;
+
+      const data = getAllaireAvailability();
+      if (noteInput) {
+        noteInput.value = data.note || '';
+      }
+
+      if (data.entries.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #666666;">Aucune disponibilité enregistrée pour le moment. Utilisez le formulaire ci-dessus pour ajouter un jour précis ou une période.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = data.entries.map((item) => {
+        const typeBadge = item.type === 'period' ? '<strong>Période</strong>' : 'Jour précis';
+        return `
+          <tr>
+            <td>${typeBadge}</td>
+            <td><strong>${escapeHTML(item.label)}</strong></td>
+            <td>${escapeHTML(item.slot)}</td>
+            <td><span class="badge-ok">DISPONIBLE</span></td>
+            <td><button type="button" onclick="removeAllaireAvailability('${escapeHTML(item.id)}')">Retirer</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function buildAdminAvailabilityHTML() {
+      const data = getAllaireAvailability();
+      let html = '';
+
+      if (data.entries.length === 0) {
+        html += '<p style="margin: 0 0 8px 0; color: #666666;">Aucune date ni période de disponibilité renseignée par l\'agent Allaire.</p>';
+      } else {
+        html += `
+          <table class="retro-table" style="margin-bottom: 8px;">
+            <thead>
+              <tr>
+                <th style="width: 95px;">Type</th>
+                <th style="width: 210px;">Date ou Période</th>
+                <th>Créneau horaire</th>
+                <th style="width: 110px;">Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${data.entries.map((item) => `
+                <tr>
+                  <td>${item.type === 'period' ? '<strong>Période</strong>' : 'Jour précis'}</td>
+                  <td><strong>${escapeHTML(item.label)}</strong></td>
+                  <td>${escapeHTML(item.slot)}</td>
+                  <td><span class="badge-ok">DISPONIBLE</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+
+      if (data.note) {
+        html += `<div style="font-size: 11px; background-color: #EFEFEF; border: 1px solid #CCCCCC; padding: 6px 8px;"><strong>Note horaire de l'agent :</strong> ${escapeHTML(data.note)}</div>`;
+      }
+
+      return html;
+    }
+
+    // =========================================================================
+    // 5. GÉNÉRATION ET TÉLÉCHARGEMENT DIRECT DU PDF (.pdf)
+    // =========================================================================
+    function sanitizeForPdfWinAnsi(text) {
+      const map = {
+        'à': '\xe0', 'â': '\xe2', 'ä': '\xe4',
+        'é': '\xe9', 'è': '\xe8', 'ê': '\xea', 'ë': '\xeb',
+        'î': '\xee', 'ï': '\xef',
+        'ô': '\xf4', 'ö': '\xf6',
+        'ù': '\xf9', 'û': '\xfb', 'ü': '\xfc',
+        'ç': '\xe7',
+        'À': '\xc0', 'Â': '\xc2', 'Ä': '\xc4',
+        'É': '\xc9', 'È': '\xc8', 'Ê': '\xca', 'Ë': '\xcb',
+        'Î': '\xce', 'Ï': '\xcf',
+        'Ô': '\xd4', 'Ö': '\xd6',
+        'Ù': '\xd9', 'Û': '\xdb', 'Ü': '\xdc',
+        'Ç': '\xc7',
+        '’': "'", '‘': "'", '«': '"', '»': '"', '—': '-', '–': '-'
+      };
+      let out = '';
+      for (const ch of String(text || '')) {
+        if (map[ch]) {
+          out += map[ch];
+        } else if (ch === '\\' || ch === '(' || ch === ')') {
+          out += '\\' + ch;
+        } else if (ch.charCodeAt(0) >= 32 && ch.charCodeAt(0) <= 126) {
+          out += ch;
+        } else {
+          out += '?';
+        }
+      }
+      return out;
+    }
+
+    function downloadAllairePDF(requesterRole) {
+      const p = getAllaireProfile();
+      const avail = getAllaireAvailability();
+
+      const lines = [
+        'CABINET GANIMARD - INTRANET SECURISE',
+        'FICHE INDIVIDUELLE D\'AGENT : MATRICULE AGT-042',
+        '----------------------------------------------------------------------',
+        ''
+      ];
+
+      if (!p) {
+        lines.push('Statut : Dossier non encore rempli par l\'agent Allaire.');
+      } else {
+        lines.push(`Date d'enregistrement : ${p.registeredAt}`);
+        lines.push(`Nom : ${p.nom}`);
+        lines.push(`Prenom : ${p.prenom}`);
+        lines.push(`Pseudo d'agent : ${p.pseudo}`);
+        lines.push('');
+        lines.push('--- QUESTIONNAIRE PERSONNEL ---');
+        lines.push(`Fleur preferee : ${p.fleurs}`);
+        lines.push(`Couleur preferee : ${p.couleur}`);
+        lines.push(`Musique preferee : ${p.musique}`);
+        lines.push(`Boisson preferee : ${p.boisson}`);
+        lines.push(`Animal prefere : ${p.animal}`);
+        lines.push(`Lieu aime ou a visiter : ${p.lieu}`);
+        lines.push(`Film prefere : ${p.film}`);
+        lines.push(`Plat ou fast-food prefere : ${p.plat}`);
+        lines.push(`Est-ce que Leo est incroyable ? : ${p.leoIncroyable}`);
+      }
+
+      lines.push('');
+      lines.push('--- CALENDRIER DES DISPONIBILITES ---');
+      if (avail.entries.length === 0) {
+        lines.push('Aucune disponibilite enregistree.');
+      } else {
+        avail.entries.forEach((item, idx) => {
+          lines.push(`${idx + 1}. [${item.type === 'period' ? 'Periode' : 'Jour precis'}] ${item.label} -> ${item.slot}`);
+        });
+      }
+      if (avail.note) {
+        lines.push(`Note horaire : ${avail.note}`);
+      }
+
+      // Construction d'un document PDF 1.4 valide sans dépendance externe
+      let streamCmd = 'BT\n/F1 10 Tf\n45 790 Td\n14 TL\n';
+      lines.forEach((line, index) => {
+        const safeLine = sanitizeForPdfWinAnsi(line.slice(0, 88));
+        if (index === 0) {
+          streamCmd += `(${safeLine}) Tj\n`;
+        } else {
+          streamCmd += `T*\n(${safeLine}) Tj\n`;
+        }
+      });
+      streamCmd += 'ET';
+
+      const objects = [];
+      objects.push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+      objects.push('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+      objects.push('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
+      objects.push('4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n');
+      objects.push(`5 0 obj\n<< /Length ${streamCmd.length} >>\nstream\n${streamCmd}\nendstream\nendobj\n`);
+
+      let pdf = '%PDF-1.4\n';
+      const offsets = [0];
+      objects.forEach((obj) => {
+        offsets.push(pdf.length);
+        pdf += obj;
+      });
+
+      const xrefPos = pdf.length;
+      pdf += `xref\n0 ${objects.length + 1}\n`;
+      pdf += '0000000000 65535 f \n';
+      for (let i = 1; i <= objects.length; i++) {
+        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+      }
+      pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+
+      const bytes = new Uint8Array(pdf.length);
+      for (let i = 0; i < pdf.length; i++) {
+        bytes[i] = pdf.charCodeAt(i) & 0xff;
+      }
+
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Fiche_Agent_Allaire_AGT-042.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      recordLog('CONSULT', requesterRole || currentSessionUser || 'inconnu', 'Téléchargement du fichier PDF Fiche_Agent_Allaire_AGT-042.pdf.');
+    }
+
+    // =========================================================================
+    // 6. VUE ALLAIRE & ONGLET MODERNE "VOS MISSIONS"
+    // =========================================================================
+    function computeTimeRemainingUntilDec12() {
+      const now = new Date();
+      let targetYear = now.getFullYear();
+      let target = new Date(targetYear, 11, 12, 20, 0, 0);
+      if (now > target) {
+        targetYear += 1;
+        target = new Date(targetYear, 11, 12, 20, 0, 0);
+      }
+      const diffMs = target - now;
+      const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+      const days = Math.floor(totalHours / 24);
+      const hours = totalHours % 24;
+      if (days <= 0 && hours <= 0) {
+        return 'Aujourd\'hui (12 décembre)';
+      }
+      if (days === 0) {
+        return `${hours} heure(s) restante(s) (12 décembre)`;
+      }
+      return `${days} jour(s) et ${hours} heure(s) (12 décembre)`;
+    }
+
+    function switchAllaireTab(tabName) {
+      currentAllaireTab = tabName;
+      const tabGeneral = document.getElementById('allaire-tab-general');
+      const tabMissions = document.getElementById('allaire-tab-vosmissions');
+      const btnGeneral = document.getElementById('allaire-tab-btn-general');
+      const btnMissions = document.getElementById('allaire-tab-btn-vosmissions');
+
+      if (tabName === 'vosmissions') {
+        tabGeneral.classList.add('hidden');
+        tabMissions.classList.remove('hidden');
+        btnGeneral.classList.remove('active');
+        btnMissions.classList.add('active');
+        renderVosMissionsTab();
+        recordLog('NAV', 'allaire', 'Consultation de l\'onglet "Vos missions".');
+      } else {
+        tabMissions.classList.add('hidden');
+        tabGeneral.classList.remove('hidden');
+        btnMissions.classList.remove('active');
+        btnGeneral.classList.add('active');
+        recordLog('NAV', 'allaire', 'Consultation de l\'onglet "Espace Général & Archives".');
+      }
+    }
+
+    function renderVosMissionsTab() {
+      const container = document.getElementById('vos-missions-list');
+      const counterEl = document.getElementById('vos-missions-counter');
+      if (!container) return;
+
+      const timeRemaining = computeTimeRemainingUntilDec12();
+      if (counterEl) {
+        counterEl.textContent = '4 missions assignées (1 terminée)';
+      }
+
+      const lockedMissionsData = [
+        {
+          id: 'msn-evo-animale',
+          tag: 'MISSION CLASSIFIÉE — DATE NON PRÉCISÉE',
+          title: 'À la recherche de l\'évolution animale',
+          unlockedDesc: 'Enquête de terrain et d\'observation autour des grandes étapes de l\'évolution animale et des spécimens rares conservés en collection. Les coordonnées précises et le calendrier d\'intervention seront communiqués après l\'étape du 12 décembre.',
+          briefing: '<strong>Directives préliminaires :</strong><br>Aucune date ni lieu n\'est encore arrêté pour cette opération. Préparez vos notes d\'observation naturaliste et attendez la transmission des indices issus de la mission précédente.'
+        },
+        {
+          id: 'msn-evo-bijoux',
+          tag: 'MISSION CLASSIFIÉE — DATE NON PRÉCISÉE',
+          title: 'À la recherche de l\'évolution de l\'art des bijoux',
+          unlockedDesc: 'Investigation culturelle et historique retraçant l\'évolution de l\'art des bijoux, des parures anciennes aux créations de haute joaillerie. Aucun paramètre temporel ou géographique n\'est fixé pour le moment.',
+          briefing: '<strong>Directives préliminaires :</strong><br>Mission en attente d\'activation (date, lieu et avancement non précisés). Ce dossier s\'ouvrira pleinement dès réception de la suite des énigmes.'
+        }
+      ];
+
+      let lockedCardsHTML = '';
+      lockedMissionsData.forEach((m) => {
+        if (!unlockedExtraMissions) {
+          lockedCardsHTML += `
+            <div class="modern-mission-card" style="border-style: dashed; background-color: #f8fafc;">
+              <div class="modern-card-top">
+                <div>
+                  <span class="modern-code-tag" style="background-color: #e2e8f0; color: #334155;">${escapeHTML(m.tag)}</span>
+                  <h3 class="modern-card-title">${escapeHTML(m.title)}</h3>
+                </div>
+                <span class="modern-status-badge modern-status-upcoming">Verrouillée</span>
+              </div>
+
+              <div class="modern-meta-row">
+                <span><strong>Lieu :</strong> Non précisé</span>
+                <span><strong>Échéance :</strong> Non précisé</span>
+                <span><strong>Avancement :</strong> Non précisé</span>
+              </div>
+
+              <div class="modern-lock-box">
+                <div><strong>Accès protégé par mot de passe :</strong> Ce mot de passe déverrouille simultanément les deux dossiers classifiés.</div>
+                <form class="modern-lock-form" onsubmit="unlockExtraMissions(event, '${m.id}')">
+                  <input type="password" id="lock-pwd-${m.id}" class="modern-lock-input" autocomplete="off" required>
+                  <button type="submit" class="modern-btn">Déverrouiller</button>
+                </form>
+                <div id="lock-err-${m.id}" class="hidden" style="color: #dc2626; font-size: 11.5px; font-weight: 600; margin-top: 6px;"></div>
+              </div>
+            </div>
+          `;
+        } else {
+          lockedCardsHTML += `
+            <div class="modern-mission-card">
+              <div class="modern-card-top">
+                <div>
+                  <span class="modern-code-tag">${escapeHTML(m.tag)}</span>
+                  <h3 class="modern-card-title">${escapeHTML(m.title)}</h3>
+                </div>
+                <span class="modern-status-badge modern-status-upcoming">Déverrouillée — En attente</span>
+              </div>
+
+              <p class="modern-card-desc">${escapeHTML(m.unlockedDesc)}</p>
+
+              <div class="modern-meta-row">
+                <span><strong>Lieu :</strong> Non précisé</span>
+                <span><strong>Échéance :</strong> Non précisé</span>
+                <span><strong>Avancement :</strong> Non précisé</span>
+              </div>
+
+              <div class="modern-card-footer">
+                <span style="font-size: 11px; color: #166534; font-weight: 600;">Accès autorisé par mot de passe</span>
+                <button type="button" class="modern-btn-outline" onclick="toggleMissionBriefing('${m.id}')">Consulter la note de dossier</button>
+              </div>
+
+              <div id="briefing-${m.id}" class="modern-briefing-drawer hidden">
+                ${m.briefing}
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      container.innerHTML = `
+        <div class="modern-mission-card" style="border-left: 4px solid #16a34a;">
+          <div class="modern-card-top">
+            <div>
+              <span class="modern-code-tag" style="background-color: #dcfce7; color: #166534;">MISSION DU 4 DÉCEMBRE 2026 — TEST D'ENTRÉE</span>
+              <h3 class="modern-card-title">Déchiffrement &amp; Recrutement Initial (« Lupin vous recommande »)</h3>
+            </div>
+            <span class="modern-status-badge modern-status-active">Terminée</span>
+          </div>
+
+          <p class="modern-card-desc">
+            Épreuve de vérification envoyée par l'expéditeur X (Cabinet Ganimard) pour tester vos capacités de décryptage sans assistance artificielle et valider votre intégration au sein de l'organisation.
+          </p>
+
+          <div class="modern-meta-row">
+            <span><strong>Date :</strong> 4 décembre 2026</span>
+            <span><strong>Réponse :</strong> Validée (« Lupin vous recommande. »)</span>
+            <span><strong>Avancement :</strong> 100 %</span>
+          </div>
+
+          <div class="modern-progress-wrap" title="Avancement : 100 %">
+            <div class="modern-progress-bar" style="width: 100%; background: linear-gradient(90deg, #16a34a, #22c55e);"></div>
+          </div>
+
+          <div class="modern-card-footer">
+            <span style="font-size: 11px; color: #166534; font-weight: 600;">Mission accomplie — Accès accordé</span>
+            <button type="button" class="modern-btn-outline" onclick="toggleMissionBriefing('msn-recrutement-4dec')">Consulter la transmission d'origine</button>
+          </div>
+
+          <div id="briefing-msn-recrutement-4dec" class="modern-briefing-drawer hidden">
+            <strong>Transmission initiale — Cabinet Ganimard &lt;cabinet.ganimard@gmail.com&gt; (4 déc. 2026 à 22:00) :</strong><br><br>
+            Bonjour Madame Allaire,<br><br>
+            Votre profil nous a été transmis par un tiers afin de savoir si vous acceptez cette mission. Vous serez rémunérée à la hauteur de votre engagement. Je tiens cependant à vous préciser que cette conversation doit rester confidentielle, au risque de rompre notre lien de confiance.<br><br>
+            Pour vérifier que vous êtes en mesure de faire partie de notre organisation secrète, nous vous demandons de déchiffrer cette suite de caractères :<br><br>
+            <code style="display: block; background-color: #e2e8f0; padding: 8px 10px; border-radius: 6px; font-family: monospace; color: #0f172a; margin: 6px 0;">
+              01001100 01110101 01110000 01101001 01101110<br>
+              ...- &nbsp;--- &nbsp;..- &nbsp;...<br>
+              Uhfrppdqgh
+            </code><br>
+            Malheureusement, nos temps changent, et il est fort probable que vous cherchiez à vous simplifier la tâche. Dans ce cas, nous avons mis en place un système d'observation. Si, lors du déchiffrement, vous utilisez une quelconque IA, vous serez sanctionnée et disqualifiée.<br><br>
+            Nous attendons votre retour au plus vite pour vous fournir la suite.<br>
+            Notre organisation vous souhaite une agréable journée.<br>
+            Cordialement, <strong>X</strong>
+            <hr style="border: none; border-top: 1px dashed #94a3b8; margin: 12px 0;">
+            <strong>Réponse enregistrée — Ophélie (01:48) :</strong><br>
+            <em>« Bonsoir monsieur l'expéditeur super méga secret (Léo 👽)<br>
+            La réponse c'est : Lupin vous recommande.<br>
+            Je suis boosté, soyez pas étonné. #bosslady #césarprime<br>
+            Cordialement 😛 »</em>
+          </div>
+        </div>
+
+        <div class="modern-mission-card">
+          <div class="modern-card-top">
+            <div>
+              <span class="modern-code-tag">MISSION DU 12 DÉCEMBRE</span>
+              <h3 class="modern-card-title">Une bouteille de vin</h3>
+            </div>
+            <span class="modern-status-badge modern-status-active">En cours</span>
+          </div>
+
+          <p class="modern-card-desc">
+            Un vigneron garde cachée une bouteille de vin rare pour des clients très spéciaux. Vous devrez infiltrer une foire au vin en vous faisant passer pour la fille d'une grande famille ayant un palais très développé. Il y aura peut-être un agent avec vous pour vous épauler sur place.
+          </p>
+
+          <div class="modern-meta-row">
+            <span><strong>Lieu :</strong> INCONNU</span>
+            <span><strong>Échéance :</strong> ${escapeHTML(timeRemaining)}</span>
+            <span><strong>Avancement :</strong> 75 %</span>
+          </div>
+
+          <div class="modern-progress-wrap" title="Avancement : 75 %">
+            <div class="modern-progress-bar" style="width: 75%;"></div>
+          </div>
+
+          <div class="modern-card-footer">
+            <span style="font-size: 11px; color: #64748b;">Dossier actif confié à l'agent Allaire</span>
+            <button type="button" class="modern-btn" onclick="toggleMissionBriefing('msn-vin-12dec')">Consulter l'ordre de mission &amp; conseils vin</button>
+          </div>
+
+          <div id="briefing-msn-vin-12dec" class="modern-briefing-drawer hidden">
+            <strong>Couverture &amp; Objectif :</strong><br>
+            Infiltrer la foire au vin et approcher le vigneron avec l'assurance d'une héritière habituée aux grands crus. Pendant les dégustations, vous devrez impérativement prendre en note <strong>le nombre de bouteilles testées</strong> ainsi que <strong>la recette des cocktails</strong>. Si vous réussissez à gagner sa confiance sans éveiller les soupçons, le <strong>mot de passe pour débloquer la suite des missions</strong> vous sera remis.<br><br>
+            <strong>Aide &amp; Conseils œnologiques (les bases pour paraître crédible) :</strong>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+              <li><strong>La tenue du verre :</strong> Toujours tenir le verre par le <em>pied</em> (jamais par le ballon) afin de ne pas réchauffer le vin avec la main.</li>
+              <li><strong>1. L'œil (la robe) :</strong> Incliner légèrement le verre au-dessus d'une surface claire. Un rouge aux reflets violets/rubis est jeune ; des reflets tuilés ou briques indiquent un vin plus évolué.</li>
+              <li><strong>2. Le nez (les arômes) :</strong> Sentir une première fois sans bouger le verre (<em>premier nez</em>), puis faire tourner doucement le vin pour l'aérer (<em>second nez</em>) et évoquer des notes de fruits rouges/noirs, d'épices, de sous-bois ou de vanille.</li>
+              <li><strong>3. La bouche (la structure) :</strong> Prendre une petite gorgée en aspirant un filet d'air. Parler d'<em>attaque</em> (souple ou vive), de <em>tanins</em> (soyeux, fondus ou charpentés) et de <em>longueur en bouche</em> (persistante, mesurée en « caudalies »).</li>
+              <li><strong>Questions de connaisseuse à poser au vigneron :</strong> Demander quel est l'âge des vignes, le type d'élevage (<em>fûts de chêne neufs ou anciens</em>), le rendement de la parcelle ou le potentiel de garde du millésime.</li>
+            </ul>
+          </div>
+        </div>
+        ${lockedCardsHTML}
+      `;
+    }
+
+    function unlockExtraMissions(event, missionId) {
+      event.preventDefault();
+      const inputEl = document.getElementById(`lock-pwd-${missionId}`);
+      const errEl = document.getElementById(`lock-err-${missionId}`);
+      if (!inputEl) return;
+
+      const typed = inputEl.value.trim();
+      if (typed === LOCKED_MISSIONS_PASSWORD) {
+        unlockedExtraMissions = true;
+        recordLog('AUTH', 'allaire', 'Déverrouillage des deux missions classifiées ("Évolution animale" et "Art des bijoux").');
+        renderVosMissionsTab();
+      } else {
+        recordLog('AUTH', 'allaire', 'Tentative échouée de déverrouillage des missions classifiées.');
+        if (errEl) {
+          errEl.textContent = 'Mot de passe incorrect. Accès refusé aux dossiers classifiés.';
+          errEl.classList.remove('hidden');
+        }
+      }
+    }
+
+    function toggleMissionBriefing(missionId) {
+      const drawer = document.getElementById(`briefing-${missionId}`);
+      if (!drawer) return;
+      if (drawer.classList.contains('hidden')) {
+        drawer.classList.remove('hidden');
+        recordLog('CONSULT', 'allaire', `Ouverture des directives de la mission ${missionId}.`);
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function renderMissionsTable() {
+      const tbody = document.getElementById('missions-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = ARCHIVED_MISSIONS.map((m) => `
+        <tr>
+          <td><strong>${escapeHTML(m.code)}</strong></td>
+          <td>${escapeHTML(m.title)}</td>
+          <td>${escapeHTML(m.year)}</td>
+          <td>${escapeHTML(m.status)}</td>
+          <td><button type="button" onclick="openMission('${escapeHTML(m.code)}')">Consulter</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function openMission(code) {
+      const m = ARCHIVED_MISSIONS.find((item) => item.code === code);
+      if (!m) return;
+      const reader = document.getElementById('mission-reader');
+      document.getElementById('mission-reader-title').textContent = `RAPPORT DE MISSION — ${m.code} : ${m.title}`;
+      document.getElementById('mission-reader-meta').innerHTML = `<strong>Année :</strong> ${escapeHTML(m.year)} | <strong>Officier référent :</strong> ${escapeHTML(m.officer)} | <strong>Statut :</strong> ${escapeHTML(m.status)}`;
+      document.getElementById('mission-reader-body').textContent = m.summary;
+      reader.classList.remove('hidden');
+      recordLog('CONSULT', 'allaire', `Lecture du dossier d'archive ${m.code} (${m.title}).`);
+    }
+
+    function closeMissionReader() {
+      const reader = document.getElementById('mission-reader');
+      if (reader) reader.classList.add('hidden');
+    }
+
+    function renderAllaireView() {
+      const profile = getAllaireProfile();
+      const onboardingStep = document.getElementById('allaire-onboarding-step');
+      const portalStep = document.getElementById('allaire-portal-step');
+
+      if (!profile) {
+        applyLeoTheme(null);
+        onboardingStep.classList.remove('hidden');
+        portalStep.classList.add('hidden');
+        renderAllaireCalendar();
+      } else {
+        applyLeoTheme(profile.leoIncroyable);
+        onboardingStep.classList.add('hidden');
+        portalStep.classList.remove('hidden');
+
+        const welcomeSpan = document.getElementById('allaire-welcome-name');
+        if (welcomeSpan) {
+          welcomeSpan.textContent = `${profile.prenom} ${profile.nom} (Agent « ${profile.pseudo} »)`;
+        }
+
+        const banner = document.getElementById('allaire-portal-leo-banner');
+        if (banner) {
+          banner.classList.remove('hidden', 'leo-banner-oui', 'leo-banner-non');
+          if (profile.leoIncroyable === 'Oui') {
+            banner.classList.add('leo-banner-oui');
+            banner.textContent = 'Statut Léo : Oui — Vous gagnez des points ! (+100 pts)';
+          } else {
+            banner.classList.add('leo-banner-non');
+            banner.textContent = 'Statut Léo : Non — Vous perdez des points ! (-100 pts)';
+          }
+        }
+
+        renderMissionsTable();
+        if (currentAllaireTab === 'vosmissions') {
+          renderVosMissionsTab();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. NAVIGATION & AUTHENTIFICATION
+    // =========================================================================
+    function navigateTo(viewName) {
+      currentView = viewName;
+
+      const views = ['index', 'login', 'admin', 'allaire'];
+      views.forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.add('hidden');
+      });
+
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      const publicHeader = document.getElementById('public-header');
+      const authTopbar = document.getElementById('auth-topbar');
+      const userLabel = document.getElementById('current-user-label');
+
+      if (viewName === 'admin' || viewName === 'allaire') {
+        publicHeader.classList.add('hidden');
+        authTopbar.classList.remove('hidden');
+        if (userLabel && currentSessionUser && ACCOUNTS[currentSessionUser]) {
+          userLabel.textContent = ACCOUNTS[currentSessionUser].displayName;
+        }
+      } else {
+        authTopbar.classList.add('hidden');
+        publicHeader.classList.remove('hidden');
+        applyLeoTheme(null);
+      }
+
+      if (viewName === 'login') {
+        const errBox = document.getElementById('login-error');
+        if (errBox) errBox.classList.add('hidden');
+        const userInput = document.getElementById('username');
+        const pwdInput = document.getElementById('password');
+        if (userInput) userInput.value = '';
+        if (pwdInput) pwdInput.value = '';
+        recordLog('NAV', currentSessionUser || 'Anonyme', 'Ouverture de la page de connexion.');
+      } else if (viewName === 'index') {
+        recordLog('NAV', currentSessionUser || 'Anonyme', 'Consultation de la page d\'accueil.');
+      } else if (viewName === 'admin') {
+        switchAdminTab('logs');
+      } else if (viewName === 'allaire') {
+        renderAllaireView();
+      }
+    }
+
+    function normalizeAllairePassword(rawPwd) {
+      return String(rawPwd || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '');
+    }
+
+    function normalizeAdminPassword(rawPwd) {
+      return String(rawPwd || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '');
+    }
+
+    function loadLocalLsfVideo(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const videoEl = document.getElementById('allaire-lsf-video');
+      const placeholderEl = document.getElementById('lsf-video-placeholder');
+      if (videoEl) {
+        videoEl.src = URL.createObjectURL(file);
+        videoEl.load();
+        if (placeholderEl) placeholderEl.classList.add('hidden');
+      }
+    }
+
+    function handleLsfVideoError() {
+      const msgEl = document.getElementById('lsf-video-msg');
+      const placeholderEl = document.getElementById('lsf-video-placeholder');
+      if (placeholderEl) placeholderEl.classList.remove('hidden');
+      if (msgEl) {
+        msgEl.innerHTML = '<strong>[ VIDÉO NON LISIBLE DANS CE FORMAT ]</strong><br>Vérifiez que <code>video_cabinet.mp4</code> est encodée en MP4 (H.264/AAC) ou utilisez le lien <em>[Ouvrir la vidéo directement]</em> ci-dessous.';
+      }
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const usernameInput = document.getElementById('username').value.trim().toLowerCase();
+      const passwordInput = document.getElementById('password').value;
+      const errorBox = document.getElementById('login-error');
+
+      const account = ACCOUNTS[usernameInput];
+      let isPasswordValid = false;
+
+      if (account) {
+        if (usernameInput === 'allaire') {
+          isPasswordValid = normalizeAllairePassword(passwordInput) === 'lupinruse';
+        } else if (usernameInput === 'admin') {
+          const normalizedAdmin = normalizeAdminPassword(passwordInput);
+          isPasswordValid = normalizedAdmin === 'leshalles' || normalizedAdmin === 'halles';
+        } else {
+          isPasswordValid = account.password === passwordInput;
+        }
+      }
+
+      if (!account || !isPasswordValid) {
+        recordLog('AUTH', usernameInput || 'Anonyme', `Échec d'authentification pour l'identifiant "${usernameInput || 'vide'}".`);
+        errorBox.textContent = 'Erreur : Identifiant ou mot de passe incorrect.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      currentSessionUser = usernameInput;
+      recordLog('AUTH', usernameInput, `Connexion réussie au portail (${account.displayName}).`);
+
+      if (account.role === 'admin') {
+        navigateTo('admin');
+      } else {
+        navigateTo('allaire');
+      }
+    }
+
+    function handleLogout() {
+      const userWhoLeft = currentSessionUser || 'inconnu';
+      recordLog('AUTH', userWhoLeft, 'Déconnexion de la session.');
+      currentSessionUser = null;
+      unlockedExtraMissions = false;
+      applyLeoTheme(null);
+      navigateTo('index');
+    }
+
+    // =========================================================================
+    // 8. FONCTIONS DE L'ESPACE ADMIN
+    // =========================================================================
+    function switchAdminTab(tabName) {
+      const tabLogs = document.getElementById('admin-tab-logs');
+      const tabAgents = document.getElementById('admin-tab-agents');
+      const btnLogs = document.getElementById('tab-btn-logs');
+      const btnAgents = document.getElementById('tab-btn-agents');
+
+      if (tabName === 'agents') {
+        tabLogs.classList.add('hidden');
+        tabAgents.classList.remove('hidden');
+        btnLogs.classList.remove('active');
+        btnAgents.classList.add('active');
+        refreshAdminAgentsList();
+        recordLog('NAV', 'admin', 'Consultation de la liste des agents.');
+      } else {
+        tabAgents.classList.add('hidden');
+        tabLogs.classList.remove('hidden');
+        btnAgents.classList.remove('active');
+        btnLogs.classList.add('active');
+        renderLogsTable();
+      }
+    }
+
+    function renderLogsTable() {
+      const tbody = document.getElementById('logs-tbody');
+      const countSpan = document.getElementById('logs-count');
+      if (!tbody) return;
+
+      const catFilter = document.getElementById('log-filter-cat').value;
+      const searchFilter = document.getElementById('log-filter-search').value.trim().toLowerCase();
+
+      const allLogs = getLogs().slice().reverse();
+      const filtered = allLogs.filter((entry) => {
+        const matchCat = catFilter === 'ALL' || entry.category === catFilter;
+        const matchText = !searchFilter ||
+          entry.action.toLowerCase().includes(searchFilter) ||
+          entry.user.toLowerCase().includes(searchFilter) ||
+          entry.id.includes(searchFilter);
+        return matchCat && matchText;
+      });
+
+      if (countSpan) countSpan.textContent = String(filtered.length);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#666666;">Aucune entrée trouvée.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((entry) => `
+        <tr>
+          <td><strong>#${escapeHTML(entry.id)}</strong></td>
+          <td>${escapeHTML(entry.timestamp)}</td>
+          <td><strong>${escapeHTML(entry.category)}</strong></td>
+          <td>${escapeHTML(entry.user)}</td>
+          <td>${escapeHTML(entry.action)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function refreshAdminAgentsList() {
+      const p = getAllaireProfile();
+      const fullnameEl = document.getElementById('admin-agent-row-fullname');
+      const aliasEl = document.getElementById('admin-agent-row-alias');
+      const statusEl = document.getElementById('admin-agent-row-status');
+
+      if (!p) {
+        fullnameEl.textContent = 'Allaire (En attente)';
+        aliasEl.innerHTML = '<em>Non renseigné</em>';
+        statusEl.innerHTML = '<span class="badge-warn">EN ATTENTE</span>';
+      } else {
+        fullnameEl.textContent = `${p.prenom} ${p.nom}`;
+        aliasEl.innerHTML = `<strong>${escapeHTML(p.pseudo)}</strong>`;
+        statusEl.innerHTML = '<span class="badge-ok">DOSSIER VALIDÉ</span>';
+      }
+    }
+
+    function openAgentDetails(matricule) {
+      const panel = document.getElementById('agent-detail-panel');
+      const panelTitle = document.getElementById('agent-detail-panel-title');
+      const actionsBar = document.getElementById('agent-allaire-actions-bar');
+      const detailContent = document.getElementById('admin-agent-detail-content');
+      const availSection = document.getElementById('admin-agent-availability-section');
+      const availContent = document.getElementById('admin-agent-availability-content');
+
+      if (matricule === 'AGT-001') {
+        const lupin = FIXED_AGENTS_PROFILES['AGT-001'];
+        panelTitle.textContent = 'FICHE INDIVIDUELLE : ARSÈNE LUPIN (AGT-001)';
+        actionsBar.classList.add('hidden');
+        availSection.classList.add('hidden');
+
+        detailContent.innerHTML = `
+          <table class="retro-table">
+            <tr>
+              <th colspan="2" style="background-color: #D8E0E8;">Identité & Dossier Historique (Archives Ganimard)</th>
+            </tr>
+            <tr>
+              <td style="width: 220px;"><strong>Nom complet :</strong></td>
+              <td>${escapeHTML(lupin.prenom)} ${escapeHTML(lupin.nom)}</td>
+            </tr>
+            <tr>
+              <td><strong>Surnom / Pseudo :</strong></td>
+              <td><strong>${escapeHTML(lupin.pseudo)}</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Naissance & Origines :</strong></td>
+              <td>${escapeHTML(lupin.naissance)}</td>
+            </tr>
+            <tr>
+              <td><strong>Formation & Aptitudes :</strong></td>
+              <td>${escapeHTML(lupin.formation)}</td>
+            </tr>
+            <tr>
+              <td><strong>Identités & Usurpations :</strong></td>
+              <td>${escapeHTML(lupin.identitesConnues)}</td>
+            </tr>
+            <tr>
+              <th colspan="2" style="background-color: #D8E0E8;">Biographie Authentique & Parcours (Chroniques de Maurice Leblanc)</th>
+            </tr>
+            <tr>
+              <td colspan="2" style="line-height: 1.6; padding: 10px;">
+                ${lupin.biographie.map((para) => `<p style="margin: 0 0 8px 0;">${escapeHTML(para)}</p>`).join('')}
+              </td>
+            </tr>
+          </table>
+        `;
+
+        panel.classList.remove('hidden');
+        recordLog('CONSULT', 'admin', 'Consultation de la fiche historique de l\'agent AGT-001 (Arsène Lupin).');
+        return;
+      }
+
+      if (matricule === 'AGT-019') {
+        const jeanLeo = FIXED_AGENTS_PROFILES['AGT-019'];
+        panelTitle.textContent = 'FICHE INDIVIDUELLE : JEAN LÉO — POLOGROCHON (AGT-019)';
+        actionsBar.classList.add('hidden');
+        availSection.classList.add('hidden');
+
+        detailContent.innerHTML = buildAllaireProfileHTML(jeanLeo);
+        panel.classList.remove('hidden');
+        recordLog('CONSULT', 'admin', 'Consultation de la fiche détaillée de l\'agent AGT-019 (Jean Léo / pologrochon).');
+        return;
+      }
+
+      panelTitle.textContent = 'FICHE INDIVIDUELLE : AGENT ALLAIRE (AGT-042)';
+      actionsBar.classList.remove('hidden');
+      availSection.classList.remove('hidden');
+
+      const p = getAllaireProfile();
+      detailContent.innerHTML = buildAllaireProfileHTML(p);
+      availContent.innerHTML = buildAdminAvailabilityHTML();
+
+      panel.classList.remove('hidden');
+      recordLog('CONSULT', 'admin', `Consultation de la fiche détaillée de l'agent ${matricule} (allaire).`);
+    }
+
+    function closeAgentDetails() {
+      const panel = document.getElementById('agent-detail-panel');
+      if (panel) panel.classList.add('hidden');
+    }
+
+    function resetAllaireProfile() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_ALLAIRE_PROFILE);
+      } catch (e) {
+        // Ignorer
+      }
+      recordLog('SYSTEM', 'admin', 'Réinitialisation de la fiche d\'intégration de l\'agent Allaire (AGT-042).');
+      refreshAdminAgentsList();
+      openAgentDetails('AGT-042');
+    }
+
+    // =========================================================================
+    // 9. EXPOSITION GLOBALE & INITIALISATION
+    // =========================================================================
+    window.navigateTo = navigateTo;
+    window.handleLogin = handleLogin;
+    window.handleLogout = handleLogout;
+    window.loadLocalLsfVideo = loadLocalLsfVideo;
+    window.handleLsfVideoError = handleLsfVideoError;
+    window.switchAdminTab = switchAdminTab;
+    window.renderLogsTable = renderLogsTable;
+    window.openAgentDetails = openAgentDetails;
+    window.closeAgentDetails = closeAgentDetails;
+    window.resetAllaireProfile = resetAllaireProfile;
+    window.handleLeoChoice = handleLeoChoice;
+    window.submitAllaireOnboarding = submitAllaireOnboarding;
+    window.toggleAllaireOwnProfile = toggleAllaireOwnProfile;
+    window.downloadAllairePDF = downloadAllairePDF;
+    window.toggleAvailMode = toggleAvailMode;
+    window.addAllaireDateAvailability = addAllaireDateAvailability;
+    window.addAllairePeriodAvailability = addAllairePeriodAvailability;
+    window.removeAllaireAvailability = removeAllaireAvailability;
+    window.saveAllaireAvailabilityNote = saveAllaireAvailabilityNote;
+    window.switchAllaireTab = switchAllaireTab;
+    window.openMission = openMission;
+    window.closeMissionReader = closeMissionReader;
+    window.toggleMissionBriefing = toggleMissionBriefing;
+    window.unlockExtraMissions = unlockExtraMissions;
+
+    window.onload = function () {
+      getLogs();
+      populateDateSelectors();
+      navigateTo('index');
+    };
+  </script>
+</body>
+</html>
